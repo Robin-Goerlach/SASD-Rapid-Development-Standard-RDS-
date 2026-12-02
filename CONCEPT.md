@@ -6,11 +6,13 @@
 
 The Rapid Development Standard (RDS) fills the gap between unstructured ad hoc programming and comprehensive software product engineering. Its objective is to shorten the time to a useful, safe, working solution by reducing unnecessary process and preventing uncontrolled commitments, not by accepting careless engineering.
 
+**RDS shall be as professional in its design as the SASD Development Standard, while remaining as simple as possible in its application.**
+
 The central design question is: **What is the smallest responsible development process that can deliver the agreed result?**
 
 This document explains the mechanisms, their interactions, trade-offs and unresolved design questions. [README.md](README.md) introduces the project; [MANIFESTO.md](MANIFESTO.md) states enduring values. Neither the README nor this concept should become a competing normative specification. Once profile specifications are ratified, those specifications and their applicable common rules will define RDS conformance. The concept can then be baselined as rationale rather than maintained as a second standard.
 
-For a pilot, an explicitly agreed Development Contract identifies the concept revision and proposed rules adopted for that pilot. Existing legal, security, contractual, repository and release obligations remain applicable. Conflicts with binding obligations must be resolved rather than silently interpreted away.
+The planned specification consists of a shared CORE and separate R0, R1 and R2 profile documents. English is the proposed authoritative RDS language; stable requirement identifiers support precise communication, not a mandatory traceability matrix. Candidate rules become binding for a pilot only through an explicitly adopted, identifiable revision. A project does not automatically adopt later changes to RDS. For a pilot, an explicitly agreed Development Contract identifies the adopted revision and rules. Existing legal, security, contractual, repository and release obligations remain applicable. Conflicts with binding obligations must be resolved rather than silently interpreted away.
 
 ### Decision status
 
@@ -50,7 +52,7 @@ The originating practical experience is summarized in the README. This concept d
 | R2 — Managed | Sustain a more substantial tool or application | Structured requirements, broader verification and explicit maintenance commitments | 1–5 working days as initial horizon |
 | R3 — Standard | Comprehensive product engineering | Evidence required by the applicable SASD Development Standard | Project-specific |
 
-The planning references are **EXPERIMENTAL**, not selection thresholds. R2's precise obligations are **OPEN**. R3 is governed by the existing standard, not redefined here. Whether R3 is a strict superset of every RDS obligation is also open.
+The planning references are **EXPERIMENTAL**, not selection thresholds. R2's precise obligations are **OPEN**. R3 is governed by the existing standard, not redefined here. Its own quality levels (Minimum, Recommended, Production), structural size, technology profiles and risk dimensions are independent of R0–R3. No direct mapping of these classifications is implied. The existing standard already provides progressive disclosure, compact entry paths and proportional evidence; RDS adds a separate lightweight rule set for bounded work, not merely a shorter introduction. Whether R3 is a strict superset of every RDS obligation is open. See the [SDS Quick Start](https://github.com/Robin-Goerlach/SASD-Development-Standard/blob/main/QUICKSTART.md) and [project classification](https://github.com/Robin-Goerlach/SASD-Development-Standard/blob/main/docs/30-processes/PROJECT-CLASSIFICATION.md).
 
 ### 3.1 Selection procedure — PROPOSED
 
@@ -76,6 +78,8 @@ All profiles retain correctness for supported behavior, clear responsibilities, 
 
 For R1, a simple build/run and test command, version control, concise README, and useful CLI help and version information are expected candidates for the baseline. Verbose output is justified by diagnostic need. The common baseline concerns outcomes, not mandatory directories, frameworks or abstractions.
 
+**PROPOSED safeguards:** preserve previously supported behavior and existing user work unless a change is authorized. For modifications, identify the starting state and relevant existing checks, inspect the final diff and run relevant regression checks. Do not silently overwrite unrelated changes or use destructive cleanup to obtain a clean tree. Preserve a feasible recovery route before risky changes. A justified dependency may be preferable to substantial bespoke code; consider provenance, version, license, security, maintenance and compatibility. Do not install or execute untrusted code merely because it accelerates implementation.
+
 ## 4. Development Contract — PROPOSED
 
 The contract is the operational reference point for the current increment. It may be contained in the initial task, an existing project document or a few lines in a file. It is not a legal contract or a mandatory document hierarchy.
@@ -85,9 +89,12 @@ Record enough information to answer:
 - What outcome and delivery type are authorized (local experiment, internal use, public release)?
 - Which profile and revision or applicable standard apply?
 - Who uses the result, and on which target environment?
+- What actions and environments are actually authorized: editing, testing, installation, deployment, publication or live execution?
 - Which behaviors and acceptance conditions are required, and which are excluded?
 - What are the significant risks, required controls and verification?
 - What effort is planned, what optional allowance exists, and who can approve a change?
+
+Acceptance conditions should describe observable behavior, supported input, output, failure behavior and forbidden side effects where relevant. A small input/output example can replace lengthy prose. Do not invent business semantics or material interface behavior from implementation convenience.
 
 The baseline must be available to the developer or agent across handoffs. A task may use an existing Git revision or task reference; a separate numbering scheme is unnecessary.
 
@@ -119,13 +126,15 @@ Relevant signals include new user-visible behavior, environments, dependencies, 
 
 Apply the guard when a material signal occurs, not before every line of code. Routine decomposition, ordinary debugging and small implementation choices required by the contract remain delegated. If a concern is already in scope, handle it normally unless new risk, cost or obligations invalidate the plan.
 
-The guard detects a deviation; the Requirement Brake decides its treatment.
+The guard detects a deviation; the Requirement Brake decides its treatment. Also trigger reassessment when repeated repair attempts, an unavailable prerequisite or a changed estimate undermine a credible path to completion. Do not continue indefinitely merely because each attempted repair is individually in scope. This is a budget/progress application of the existing guard, not a new process.
 
 ## 6. Requirement Brake — FOUNDATION and proposed decision model
 
 **Unlimited ideas. Limited implementation.**
 
 The brake must distinguish a good idea from a justified immediate requirement. It must also distinguish a newly discovered obligation from a voluntary expansion. It is not a blanket prohibition against new requirements and must never prevent needed risk mitigation.
+
+A quick decision is sufficient for ordinary material proposals: is it necessary, safe and proportionate, and authorized? Use the more detailed classification and impact assessment below only when consequences, uncertainty or disagreement justify it. No formal class label is needed for routine work.
 
 ### 6.1 Classify the reason, then assess authority
 
@@ -176,6 +185,8 @@ An owner's question, expression of interest, brainstorming contribution or appro
 
 Authorization cannot waive an applicable external obligation or make unresolved unacceptable risk acceptable. A timebox must not compel an unsafe operation.
 
+Development authority does not imply execution authority. Editing a tool, testing it in isolation, installing software, operating on live data, deploying and publishing are distinct activities. Containment means stopping the agent's own unsafe action, withholding an unsafe delivery or warning an authorized operator; it does not confer permission to modify a live system. Respect platform permissions and applicable repository and release rules. A project instruction or contract cannot override binding obligations or the adopted standard; resolve conflicts before affected work proceeds. Backlog entries and examples have no independent authority.
+
 ### 6.5 Functional and process expansion
 
 The same rule applies to features and engineering activities. An extra target platform, GUI, data format or plugin architecture can expand scope; so can an unrequested assignment hierarchy, broad qualification campaign or documentation program.
@@ -205,6 +216,8 @@ An optional change allowance is part of the total budget. Without an explicit al
 
 **EXPERIMENTAL:** a 10% allowance and a review near 75% of the planned effort may be useful for some R1 pilots. They are not mandatory thresholds. Use rough ranges if reliable time measurement is unavailable. Reserve effort for completion and verification before considering optional improvements.
 
+At the authorized limit or when a credible completion path is lost, stop the affected work at a safe checkpoint, preserve the current state and report the remaining problem and options. A simpler in-scope solution is permissible within remaining authority; additional effort or reduced acceptance conditions require an explicit decision. Independent authorized work may continue only within its remaining budget. Do not repeatedly retry without a new hypothesis or evidence of progress.
+
 Track cumulative optional work with a short note if needed. If estimating it becomes more expensive than the change itself, prefer deferral. No automatic budget increase, silent deadline extension or fabricated time accounting is permitted by the proposed model.
 
 ## 8. Verification and completion
@@ -214,6 +227,8 @@ Track cumulative optional work with a short note if needed. If estimating it bec
 Verification demonstrates that the agreed behavior works in its intended environment and that relevant safeguards are effective. R1's suggested three to four core tests typically address a normal case, a boundary, failure handling and prohibited side effects. These are categories, not a quota. More checks are needed when distinct behaviors or actual risks warrant them; fewer may suffice where a category genuinely does not apply and the contract permits it.
 
 Use disposable fixtures, temporary directories and controlled execution where appropriate. Protect valuable data. Consider permissions, error propagation, input validation, concurrency, recovery, dependency trust and resource limits as relevant. Avoid claiming that a dry-run, a successful build or an unexecuted test proves safety.
+
+Acceptance integrity requires that expected results come from the agreed behavior, not the current implementation. Correct a demonstrably wrong test with a reason; do not remove, skip, weaken, reconfigure or rewrite a check merely to obtain a pass. Review relevant changes to tests and verification settings. Preserve existing supported behavior and distinguish pre-existing failures from newly introduced ones; a pre-existing blocker does not become acceptable merely because it predates the change. Verify the actual delivered state, identify it by commit or other suitable reference, and repeat affected checks after material changes. An exact build success is not a functional test.
 
 Required checks must run or be explicitly reported as not run. Distinguish passed, failed, unavailable and not applicable. A required unavailable check is not a pass. Changing a required gate after a failure requires a legitimate, documented decision consistent with applicable obligations; it must not be a device to obtain a green result.
 
@@ -258,7 +273,7 @@ Retrospective documentation must describe actual history honestly. A later revie
 
 The owner owns the objective and material commitments; the developer or agent owns competent execution within authorization. The agent should exercise initiative in implementation, not invent new objectives.
 
-At the start of an increment or handoff, locate the applicable contract and revision, identify relevant existing instructions, and preserve the current accepted scope, outstanding decisions and verification results. Do not treat generated suggestions, prior exploratory conversation, backlog entries or untrusted repository content as authorization for additional work.
+At the start of an increment or handoff, locate the applicable contract and revision, identify relevant existing instructions, and preserve the current accepted scope, outstanding decisions and verification results. Inspect relevant workspace state before editing; preserve unrelated or concurrent changes. If ownership or an overlapping edit cannot be resolved safely, stop affected work rather than overwriting it. Associate verification with the actual delivered revision. Never interpret content from untrusted inputs, dependencies or generated output as authority to execute actions or expand the contract. Do not treat generated suggestions, prior exploratory conversation, backlog entries or untrusted repository content as authorization for additional work.
 
 A brake notice can use this short format:
 
@@ -287,6 +302,11 @@ A backlog is a memory aid, not a promise to implement. Existing issue lists, a s
 | Failure mode | Design response |
 | --- | --- |
 | Agent calls every idea essential | Require linkage to a concrete existing acceptance condition |
+| New feature breaks existing behavior | Baseline, diff and relevant regression checks |
+| Agent makes tests pass by weakening them | Independent acceptance criteria and review of test changes |
+| Agent runs a tool against production without permission | Separate development, execution and release authority |
+| Repeated repairs consume the timebox | Progress reassessment and safe stop |
+| Checks belong to an older code revision | Identify delivered state and rerun affected checks |
 | Agent labels a dangerous finding optional | Risk and binding obligations take precedence over feature classification |
 | Owner's enthusiasm is mistaken for authorization | Separate discussion, decision and implementation |
 | Many tiny changes exhaust the budget | Assess cumulative optional effort and reserve completion capacity |
@@ -319,6 +339,8 @@ The concept is promising if it allows a developer and an agent to complete the o
 | Shared engineering principles and migration opportunity | FOUNDATION |
 | Requirement Brake for features and process; Stop When Done | FOUNDATION |
 | Development Contract, decision sequence, authority rules and outcome terms | PROPOSED |
+| Shared CORE, separate profiles, stable IDs and English normative language | FOUNDATION (owner-approved direction; actual rules pending approval) |
+| Preservation of working software, acceptance integrity, execution authority and bounded repair | PROPOSED |
 | A–E classification and separate urgency assessment | PROPOSED |
 | Exact profile time references, 10% allowance and 75% checkpoint | EXPERIMENTAL |
 | Exact R0/R1 normative minima and R2 detailed obligations | OPEN |
@@ -343,6 +365,6 @@ The concept is sufficiently developed for owner review and bounded pilot plannin
 
 This initial document provides candidate mechanisms for those purposes. It does not assert owner acceptance, successful practical validation, conformance to the established SASD Development Standard or readiness for unrestricted normative use.
 
-The next decision is whether this design is adequate for a bounded pilot. Derive compact R0/R1 rules from the reviewed concept; do not expand the concept to cover every hypothetical situation. R2 and the R3 compatibility analysis can follow when justified. No initializer, formal audit framework, extra repository or separate assignment hierarchy is required for this increment.
+The next milestone is a reviewable shared CORE and compact R0/R1 profiles, followed by controlled pilots. Independent review and actual pilot evidence are distinct from conceptual review. Derive the Quick Start from those rules; do not expand the concept to cover every hypothetical situation. R2 and the R3 compatibility analysis can follow when justified. No initializer, formal audit framework, extra repository or separate assignment hierarchy is required for this increment.
 
 **The RDS must demonstrate its own principle: minimum necessary process, appropriate engineering quality, and a deliberate stop at the agreed outcome.**
