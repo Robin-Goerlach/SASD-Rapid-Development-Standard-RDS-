@@ -397,7 +397,7 @@ Author findings: the scenarios expose a need to make the final scope comparison 
 
 ### 13.2 Prepared pilot contracts — proposals, not authorization
 
-These are task-specific candidate contracts for real implementation experiments, not additional RDS requirements. They are intentionally small and use synthetic, disposable data. Neither has been executed. Prefer independent review first and resolve blocking findings before adopting a pilot revision. The owner must explicitly activate each pilot, select the exact CORE/profile commit, confirm the proposed effort boundary and authorize the isolated workspace and actions. Do not mix revisions or automatically adopt later changes. If a necessary environment or tool is unavailable, report the limitation; do not install software or silently substitute a platform.
+These are task-specific candidate contracts for real implementation experiments, not additional RDS requirements. They are intentionally small and use synthetic, disposable data. The proposed tasks have since been exercised as author experiments; see [PILOT-RESULTS.md](PILOT-RESULTS.md) for the actual evidence and activation limitations. Formal pilot conformance remains unestablished. Prefer independent review first and resolve blocking findings before adopting a pilot revision. The owner must explicitly activate each pilot, select the exact CORE/profile commit, confirm the proposed effort boundary and authorize the isolated workspace and actions. Do not mix revisions or automatically adopt later changes. If a necessary environment or tool is unavailable, report the limitation; do not install software or silently substitute a platform.
 
 #### Pilot P0 — R0 exact-line counter
 
