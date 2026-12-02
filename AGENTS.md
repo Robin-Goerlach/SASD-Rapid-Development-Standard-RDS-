@@ -25,6 +25,7 @@ These instructions govern work on this repository, not software projects that ad
 | REVIEW-PROMPT.md | Prepared read-only independent review task; execute only upon owner request |
 | PILOT-RESULTS.md | Informative author-experiment evidence and limitations; no new obligations or conformance claim |
 | MIGRATION.md | Informative bridge to the applicable SDS migration process; no waiver or equivalence claim |
+| GOVERNANCE.md | Proposed standard-maintenance and release policy; not adopted, no release authorization |
 
 Candidate specifications are not ratified merely because they are committed to main. A named RDS pilot explicitly adopts the complete CORE and selected profile at the same identifiable revision; selective adoption is RDS-inspired development. Only the owner may approve ratification, material policy decisions and release. R3 remains governed by the applicable SASD Development Standard; do not modify that repository under an RDS task.
 
