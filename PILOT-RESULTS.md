@@ -10,7 +10,7 @@ The author of this evaluation also authored the standard and the software. All e
 
 | Experiment | Preserved identity and evidence |
 | --- | --- |
-| P0, R0 exact-line counter | `count.py`, SHA-256 `87cf33e5d3608803d33743fb83aae284aa531931da12314beedc75f0933cd6e8`. Original result retained in conversation, not a separate raw log. During consolidation the same source hash was confirmed and twelve practical checks were independently rerun by the author in an unprivileged temporary workspace; all passed. This is a new execution, not reconstruction of a historical log. |
+| P0, R0 exact-line counter | `count.py`, SHA-256 `87cf33e5d3608803d33743fb83aae284aa531931da12314beedc75f0933cd6e8`. Original result retained in conversation, not a separate raw log. During consolidation the same source hash was confirmed and twelve practical checks were rerun by the author in an unprivileged temporary workspace; all passed. This is a new execution, not reconstruction of a historical log. |
 | P1, R1 CSV-to-JSON 0.1.0 | Commit `7c500b1a8b55b176482aaf58bfb7b7a2faabc31e`; source SHA-256 `bd9a2198e92b7211dead31adce9f033ad7ec0410b9508cb0d664a8df9779441e`. Original HANDOFF.md, verification.log, tracked project export and p1-baseline.bundle in RDS-P1-CSV-to-JSON.zip. |
 | P2, R1 maintenance 0.2.0 | Commit `319aa44c8a5914e68e8c5376be130c30271fd682`; source SHA-256 `8f1c714833b8efc024258027b0566a27cbba962993554afd45f554e8a6048734`. HANDOFF-P2.md, baseline.log, verification.log, compatibility.log, tracked export and p2-history.bundle in RDS-P2-CSV-to-JSON.zip. |
 
