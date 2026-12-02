@@ -69,6 +69,6 @@ Permission to copy or modify material is distinct from authority to speak for SA
 
 ## 7. Decisions still open
 
-The owner decides whether to adopt this proposed governance model, the first release scope (CORE/R0/R1 is a candidate option), versioning and language policy, license confirmation, cross-standard applicability and release readiness. See [PILOT-RESULTS.md](PILOT-RESULTS.md), [MIGRATION.md](MIGRATION.md) and [BACKLOG.md](BACKLOG.md).
+The provisional first-release planning scope is CORE/R0/R1, agreed by the owner and recorded in BACKLOG.md. The owner still decides whether to adopt this proposed governance model, approve the final release scope, versioning and language policy, license confirmation, cross-standard applicability and release readiness. See [PILOT-RESULTS.md](PILOT-RESULTS.md), [MIGRATION.md](MIGRATION.md) and [BACKLOG.md](BACKLOG.md).
 
 Stop at a reviewable proposal. No release, tag, ratification, license change, R2 specification or change to CORE/R0/R1 is authorized by this document.
