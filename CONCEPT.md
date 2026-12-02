@@ -460,7 +460,7 @@ Consider releasing CORE/R0/R1 first if R2's incremental value is not yet demonst
 | R0/R1 candidate minima | PROPOSED — drafted and undergoing review |
 | R2 detailed obligations | OPEN |
 | R3 relationship and targeted migration analysis | Informative bridge drafted; applicability governance and full target assessment OPEN |
-| Versioning and licensing policy for the ratified standard | OPEN |
+| Versioning, release governance and licensing policy | [Proposal](GOVERNANCE.md) prepared; owner decision OPEN, existing MIT LICENSE unchanged |
 | Project initializer, automated selector, automated requirement management | DEFERRED |
 | Extensive metrics and audit infrastructure for RDS | DEFERRED |
 | Repository consolidation | DEFERRED |
