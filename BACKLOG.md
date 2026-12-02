@@ -6,23 +6,17 @@ This is a compact planning aid, not a schedule, normative specification or imple
 
 | Item | Status | Completion condition |
 | --- | --- | --- |
-| Common baseline | Initial author review; policy decisions and independent review pending | CORE contains clear shared safeguards and no unnecessary process obligations. |
-| R0 and R1 | Initial author review; policy decisions and independent review pending | Separate compact candidate profiles agree with CORE and can be used without reading the full concept. |
-| Entry path | Draft checked against candidate rules; further review pending | Quick Start explains selection, contract, brake, checks and completion without adding requirements. |
+| Common baseline | Candidate clarified; independent review and pilot validation pending | CORE contains clear shared safeguards and no unnecessary process obligations. |
+| R0 and R1 | Candidate clarified; independent review and pilot validation pending | Separate compact candidate profiles agree with CORE and can be used without reading the full concept. |
+| Entry path | Aligned with clarified candidate; independent review pending | Quick Start explains selection, contract, brake, checks and completion without adding requirements. |
 | Independent review | Open | A reviewer who did not author the draft evaluates consistency, ambiguity and realistic failure cases. |
 | Controlled pilots | Open | R0 and R1 tasks and a maintenance scenario produce actual evidence of usability, verification and effort. |
 
-## Candidate review — decisions to resolve before pilot adoption
+## Candidate review — clarified, not ratified
 
-The initial author review clarified existing stop, handoff and regression wording and removed an R0 ambiguity. The following are design questions, not approved requirements:
+The author review clarified stop/handoff/regression wording and the five open design questions in the candidate: complete revision-specific adoption, compact contract contents, source/artifact and baseline verification, risk-based eligibility and mandatory R1 automation, and the distinction between estimated effort and authorized limits/review boundaries. See CORE-001/002/007/013/016 and R0/R1 for the applicable candidate wording. No blanket exception mechanism was introduced.
 
-- Adoption integrity: distinguish adoption of the complete applicable CORE/profile pair at one revision from a custom experiment using selected rules; decide the terminology for conformance and exceptions.
-- Contract completeness: decide how explicitly CORE must retain exclusions, required checks and authorized action boundaries, including for R0. Keep one compact record, not another template hierarchy.
-- Verification evidence: clarify sufficient starting-state evidence for modifications, treatment of pre-existing failures, and how to identify the tested executable or source and its relevant environment.
-- Eligibility: determine whether a short risk screen and a clear response when essential automation is infeasible are sufficient for R0/R1. Do not invent a numeric risk score or silently waive R1 automated checks.
-- Effort: distinguish a planning estimate from an authorized limit in the contract and pilot handoff; avoid requiring unavailable time measurements.
-
-Independent review and actual pilot evidence are still outstanding.
+Independent review and actual pilot evidence remain outstanding. Confirm that these clarifications work in real tasks without disproportionate overhead before ratification.
 
 ## Open decisions before stable release
 
