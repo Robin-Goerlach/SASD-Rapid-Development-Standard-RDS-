@@ -325,7 +325,7 @@ A concrete urgent new need can justify changing the current contract; urgency is
 
 ## 11. Verification and documentation
 
-RDS favors useful evidence over ceremonial evidence.
+RDS favors useful evidence over ceremonial evidence. The informative evidence examples in [CONCEPT.md](CONCEPT.md#82-evidence-review--informative-not-additional-requirements) illustrate how ordinary project artifacts can demonstrate candidate requirements; they are not a mandatory compliance matrix.
 
 For a typical R1 utility, a compact test set might cover:
 
@@ -359,7 +359,7 @@ A typical R1 Definition of Done is satisfied when:
 - Essential user instructions and version information are available.
 - No unresolved issue prevents the intended safe use.
 
-Once these conditions are met, stop the current development increment and report the result, even if budget remains. Optional ideas remain in the backlog. Distinguish DONE, BLOCKED, INCOMPLETE and STOPPED outcomes as appropriate; missing required verification is not a pass. A known blocking failure must not be reported as successful completion. Distinguish implementation completion, verification completion and readiness for intended use. A subsequently discovered credible defect warrants risk assessment and, where necessary, containment or a new remediation increment.
+DONE requires all applicable mandatory obligations as well as agreed acceptance and delivery conditions. Once these are met, stop the current increment and report the result, even if budget remains. Optional ideas remain in the backlog. Distinguish DONE, BLOCKED, INCOMPLETE and STOPPED outcomes as appropriate; missing required verification is not a pass. A known blocking failure must not be reported as successful completion. Distinguish implementation completion, verification completion and readiness for intended use. A subsequently discovered credible defect warrants risk assessment and, where necessary, containment or a new remediation increment.
 
 Delivery may mean a locally usable tool rather than a public release. The contract determines which evidence is required for each. Never imply comprehensive product qualification merely because a rapid increment was completed.
 
