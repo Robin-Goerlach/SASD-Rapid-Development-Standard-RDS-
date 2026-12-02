@@ -4,13 +4,13 @@ This is a compact planning aid, not a schedule, normative specification or imple
 
 ## Initial candidate
 
-| Item | Completion condition |
-| --- | --- |
-| Common baseline | CORE contains clear shared safeguards and no unnecessary process obligations. |
-| R0 and R1 | Separate compact candidate profiles agree with CORE and can be used without reading the full concept. |
-| Entry path | Quick Start explains selection, contract, brake, checks and completion without adding requirements. |
-| Independent review | A reviewer who did not author the draft evaluates consistency, ambiguity and realistic failure cases. |
-| Controlled pilots | R0 and R1 tasks and a maintenance scenario produce actual evidence of usability, verification and effort. |
+| Item | Status | Completion condition |
+| --- | --- | --- |
+| Common baseline | Candidate written; review pending | CORE contains clear shared safeguards and no unnecessary process obligations. |
+| R0 and R1 | Candidates written; review pending | Separate compact candidate profiles agree with CORE and can be used without reading the full concept. |
+| Entry path | Draft written; review pending | Quick Start explains selection, contract, brake, checks and completion without adding requirements. |
+| Independent review | Open | A reviewer who did not author the draft evaluates consistency, ambiguity and realistic failure cases. |
+| Controlled pilots | Open | R0 and R1 tasks and a maintenance scenario produce actual evidence of usability, verification and effort. |
 
 ## Open decisions before stable release
 
