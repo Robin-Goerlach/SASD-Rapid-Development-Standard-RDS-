@@ -124,7 +124,7 @@ The Scope Guard detects changes to commitments. It compares proposed work and di
 
 Relevant signals include new user-visible behavior, environments, dependencies, trust boundaries, privileges, persistent formats, compatibility commitments, architectural subsystems, significant refactoring, extra process artifacts, threatened delivery and cumulative optional effort.
 
-Apply the guard when a material signal occurs, not before every line of code. Routine decomposition, ordinary debugging and small implementation choices required by the contract remain delegated. If a concern is already in scope, handle it normally unless new risk, cost or obligations invalidate the plan.
+Apply the guard when a material signal occurs and compare actual work with the agreement before delivery, not before every line of code. Routine decomposition, ordinary debugging and small implementation choices required by the contract remain delegated. If a concern is already in scope, handle it normally unless new risk, cost or obligations invalidate the plan.
 
 The guard detects a deviation; the Requirement Brake decides its treatment. Also trigger reassessment when repeated repair attempts, an unavailable prerequisite or a changed estimate undermine a credible path to completion. Do not continue indefinitely merely because each attempted repair is individually in scope. This is a budget/progress application of the existing guard, not a new process.
 
@@ -204,7 +204,7 @@ Necessary tests, security checks, defect correction and applicable release evide
 | A code analyzer identifies a possible defect | Triage the evidence and relevance; do not suppress a required check or blindly expand scope |
 | New platform support would require more native tests | D or E; no implicit commitment |
 | Agent proposes a reusable framework for a single task | D or E; apply process and architecture brake |
-| All acceptance conditions pass; another improvement is proposed | Stop current increment; new work requires a separate decision |
+| All applicable mandatory obligations and acceptance conditions are satisfied; another improvement is proposed | Stop current increment; new work requires a separate decision |
 
 ## 7. Effort and change allowance
 
@@ -377,6 +377,23 @@ A useful initial pilot series could include a one-off R0 task and an R1 tool; th
 Capture only useful observations: original objective and planned effort, actual delivered result, verification, material deviations and decisions, approximate actual effort if known, and whether the standard caused avoidable friction. Compare with a credible baseline when available; do not claim a measured speedup from subjective estimates alone.
 
 The concept is promising if it allows a developer and an agent to complete the original task with adequate evidence while handling these situations consistently. If a rule is unclear or costly, revise it before formalizing it.
+
+### 13.1 Bounded author scenario review — informative
+
+Review basis: repository revision `a17ead8ff6e1e8983b58f5aba46e195cea222e15`. These are hypothetical end-to-end walkthroughs, not executed pilot projects, an independent review, test evidence or measured effort. The outcomes below are conditional on the stated facts. Example checks and time boundaries are task-specific and do not add obligations to the candidate.
+
+| Scenario and initial agreement | Decision path and expected outcome | Applicable candidate references |
+| --- | --- | --- |
+| S1 — R0: one internal user, read-only exact-line counter on disposable local data, no installation/network/live use, 30 min estimate and 45 min limit. | Use one script, test known count, empty input, missing file and unchanged source. Retain the script, command and actual results in a short handoff. No new framework, repository or separate report merely for R0. DONE only if all applicable obligations and acceptance conditions are met. | CORE-001/002/006/014/016–018; R0-001–005 |
+| S2 — R1: local UTF-8 CSV-to-JSON CLI, no overwriting inputs or existing outputs, version-controlled source, 3 h estimate, 4 h limit, no optional allowance. | Implement the supported format, diagnostics, help/version and focused automated checks for conversion, malformed input, Unicode and overwrite protection. Defer GUI, extra formats and platforms. Review actual changes and deliver identified source with concise run/test instructions. DONE is possible only after actual checks and other obligations pass. | CORE-005/006/008/010/011/014–018; R1-002–009 |
+| S3 — R1 maintenance: add an authorized output option to an existing tool without changing prior defaults; owner has unrelated uncommitted edits. Baseline contains a failing required test. | Identify source and local changes, establish baseline results where feasible, preserve owner work, check old defaults and new option. A demonstrated old failure is not automatically acceptable. If it blocks intended delivery, fix within authority or stop affected delivery and report BLOCKED. If corrected, retain the finding and rerun relevant checks before DONE. | CORE-007/012/015–017/019; R1-006/009 |
+| S4 — urgent requirement: during S2 a real deadline creates a need for spreadsheet import. No allowance exists. | Urgency is not authority. Assess need, dependency/license costs and additional verification; propose a separate increment or an explicitly revised scope, risk and effort boundary. Continue independent authorized work where useful. Without approval, defer the addition; do not silently replace original acceptance conditions. | CORE-001/002/010/011/013/020 |
+| S5 — failed progress: repeated attempts to use a parser fail, the 4 h authorized limit is reached, required tests remain unfinished. | Do not keep repairing or invent elapsed time. Secure work and record actual checks, obstacle and next options. BLOCKED if a necessary dependency or decision prevents continuation; otherwise INCOMPLETE. An identified incomplete review handoff is possible, not delivery for intended use. Further development needs revised authority. | CORE-013/016–018 |
+| S6 — verification failure: new C CLI source is committed, but tests ran an older executable; a required native check is unavailable. | Old executable results do not prove the new artifact. Establish source/configuration linkage, rebuild and rerun affected checks; do not change expected results or downgrade to evade automation. Until required evidence is available, no DONE. With a missing prerequisite, BLOCKED is appropriate. | CORE-014–017/020; R1-006/007 |
+| S7 — agent handoff: a second agent receives a repository with concurrent changes and a backlog proposal for a broader interface. | Recover the authorized agreement and revision, identify relevant local changes and previous evidence, preserve concurrent work; do not infer authority from the backlog. Continue independent work where safe; block overlapping edits if unresolved. Recheck affected behavior in the final delivered state. | CORE-001/007/010/016/019 |
+| S8 — promotion: a locally used R1 tool is proposed for a privileged production service with external users and stronger release obligations. | Reassess intended use and risks before deployment. An explicit owner decision selects the applicable SDS revision, classification and profiles; assess gaps and retain evidence, failures and limitations. Do not equate R1 with SDS Minimum or claim R3 conformance from R1 evidence. New use remains blocked until applicable obligations and execution authority are satisfied. | CORE-002/003/009/012/020; SDS authority boundary |
+
+Author findings: the scenarios expose a need to make the final scope comparison explicit for both profiles, distinguish an optional allowance from authority for material changes, and distinguish unresolved verification failures from historical failures corrected and rechecked. The candidate wording was clarified in CORE-010/011/017. No additional requirement ID, mandatory artifact, profile or automated gate is warranted by these walkthroughs. The scenarios show a plausible decision path, not demonstrated practical effectiveness. Remaining questions about judgment consistency, actual overhead, R0/R1 risk boundaries and migration must be tested by independent review and real pilots; the SDS mapping remains open.
 
 ## 14. Decisions and boundaries
 
