@@ -442,7 +442,7 @@ These are questions, not requirements. CORE and R1 already address many of these
 
 A useful later evaluation would compare three realistic paths for the same moderately complex task: multiple bounded R1 increments, a provisional R2 coordination model, and the relevant SDS Minimum or Recommended entry path. Compare decision clarity, safety, integration evidence and actual process overhead where measurable. No production deployment, new tooling, mandatory metric system or implementation is authorized by this example. P0–P2 alone do not validate R2.
 
-Consider releasing CORE/R0/R1 first if R2's incremental value is not yet demonstrated. The owner decides the release scope after independent review and adequate practical evidence.
+The owner agreed to the provisional first-release scope of CORE/R0/R1 on 2 December 2026; see [BACKLOG.md](BACKLOG.md). R2 is deferred. This planning decision does not ratify the candidate; final release approval depends on independent review and adequate practical evidence.
 
 ## 14. Decisions and boundaries
 
