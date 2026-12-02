@@ -6,7 +6,9 @@ Deliver the smallest useful solution with sound engineering, proportionate assur
 
 > Status: Initial concept / working draft, December 2026. This document introduces the proposed development model; it is not a ratified normative standard or a certification scheme.
 
-**Document guide:** [MANIFESTO.md](MANIFESTO.md) defines our enduring values. [CONCEPT.md](CONCEPT.md) explains the proposed mechanisms, decision authority, design rationale, open questions and pilot boundaries. This README is the project overview. Future ratified profile specifications will define conformance; existing applicable obligations remain in force.
+**Start here:** [QUICKSTART.md](QUICKSTART.md) provides the short application path. For an explicitly adopted pilot, read [CORE.md](CORE.md) and either [R0 — Emergency](profiles/R0.md) or [R1 — Rapid](profiles/R1.md) at the same identified revision. These are candidate specifications, not ratified rules. R2 is deferred.
+
+**Document guide:** [MANIFESTO.md](MANIFESTO.md) defines our enduring values. [CONCEPT.md](CONCEPT.md) explains the mechanisms, rationale and open decisions. [AGENTS.md](AGENTS.md) governs maintenance of this repository; [BACKLOG.md](BACKLOG.md) records remaining work, not authorization. This README is informative. Future ratified specifications will define conformance; existing applicable obligations remain in force.
 
 ## 1. Motivation
 
