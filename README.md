@@ -8,7 +8,7 @@ Deliver the smallest useful solution with sound engineering, proportionate assur
 
 **Start here:** [QUICKSTART.md](QUICKSTART.md) provides the short application path. For an explicitly adopted pilot, read [CORE.md](CORE.md) and either [R0 — Emergency](profiles/R0.md) or [R1 — Rapid](profiles/R1.md) at the same identified revision. These are candidate specifications, not ratified rules. A named RDS pilot adopts the complete applicable CORE/profile pair at that revision; selective adoption is RDS-inspired development. R2 is deferred.
 
-**Document guide:** [MANIFESTO.md](MANIFESTO.md) defines our enduring values. [CONCEPT.md](CONCEPT.md) explains the mechanisms, rationale and open decisions. [AGENTS.md](AGENTS.md) governs maintenance of this repository; [BACKLOG.md](BACKLOG.md) records remaining work, not authorization. [PILOT-RESULTS.md](PILOT-RESULTS.md) summarizes the three author experiments and their limitations; [REVIEW-PROMPT.md](REVIEW-PROMPT.md) prepares the independent review; [MIGRATION.md](MIGRATION.md) connects RDS to the existing SDS migration process. This README is informative. Future ratified specifications will define conformance; existing applicable obligations remain in force.
+**Document guide:** [MANIFESTO.md](MANIFESTO.md) defines our enduring values. [CONCEPT.md](CONCEPT.md) explains the mechanisms, rationale and open decisions. [AGENTS.md](AGENTS.md) governs maintenance of this repository; [BACKLOG.md](BACKLOG.md) records remaining work, not authorization. [PILOT-RESULTS.md](PILOT-RESULTS.md) summarizes the three author experiments and their limitations; [REVIEW-PROMPT.md](REVIEW-PROMPT.md) prepares the independent review; [MIGRATION.md](MIGRATION.md) connects RDS to the existing SDS migration process; [GOVERNANCE.md](GOVERNANCE.md) proposes future standard-maintenance and release policy. This README is informative. Future ratified specifications will define conformance; existing applicable obligations remain in force.
 
 ## 1. Motivation
 
@@ -462,4 +462,4 @@ The enduring values and ten principles of the RDS are maintained in [MANIFESTO.m
 
 SASD Rapid Development Standard (RDS) — initial concept, December 2026.
 
-This document is the initial project foundation. Detailed profile obligations, classification thresholds, change-budget defaults and compatibility with the established SASD Development Standard remain subject to review and practical validation. No license or external certification is established by this README.
+This document is the initial project foundation. Detailed profile obligations, classification thresholds, change-budget defaults and compatibility with the established SASD Development Standard remain subject to review and practical validation. The repository contains an existing MIT LICENSE; release licensing policy confirmation remains open. This README establishes no external certification or normative release.
