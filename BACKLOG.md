@@ -18,11 +18,17 @@ The author review clarified stop/handoff/regression wording and the five open de
 
 Author consolidation mapped all 36 requirement IDs to illustrative evidence in CONCEPT, removed repetitive wording and clarified that all applicable mandatory obligations must be met for DONE. No new required project artifact or requirement ID was added. Eight bounded author walkthroughs are recorded in CONCEPT section 13.1. CORE-010/011/017 were clarified for final scope comparison, optional allowance and unresolved versus corrected failures. Independent review remains outstanding. The three author experiments provide actual technical evidence, but do not establish formal pilot conformance or measured effort savings. See [PILOT-RESULTS.md](PILOT-RESULTS.md) for the activation gap, untested mechanisms and next decision boundary. Confirm adequate evidence and proportionality before ratification.
 
+## Provisional 1.0 scope freeze — 2 December 2026
+
+The owner agreed to limit first-release preparation to CORE, R0 and R1. The existing Quick Start, migration bridge and other informative material support that scope; the governance proposal remains subject to approval. R2, generators, automated validators and qualification infrastructure are deferred beyond the initial release unless a separately authorized scope decision is justified by concrete evidence.
+
+This is a planning boundary, not ratification, a release authorization, license confirmation or a commitment to publish on a particular date. Necessary review corrections and validation within the scope remain possible; changes to normative obligations require owner authorization. The final release decision still depends on adequate evidence and resolution of applicable blockers. No fixed requirement count is a substitute for correctness.
+
 ## Open decisions before stable release
 
 - Review [GOVERNANCE.md](GOVERNANCE.md); decide the exact ratified release scope, normative revision, language and versioning policy. Confirm the existing MIT LICENSE, copyright wording and intended coverage; the observed file has not been changed.
 - Refine candidate eligibility, evidence and exception rules from pilot findings.
-- Decide whether R2 adds demonstrable value beyond repeated R1 increments and the applicable SDS entry path; see CONCEPT 13.3. Decide first-release scope after review and practical evidence; do not claim R2 support before specification and validation.
+- R2 is deferred from the provisional first-release scope. Later evaluate whether it adds demonstrable value beyond repeated R1 increments and the applicable SDS entry path; see CONCEPT 13.3. No R2 support before specification and validation.
 - [Migration bridge](MIGRATION.md) drafted against an identified SDS reference revision. Resolve shared applicability governance, select the actual target revision per migration, and validate evidence reuse in an authorized migration. R3 is not a single SDS quality level; complete equivalence remains out of scope.
 - Evaluate the optional change allowance and effort checkpoint; no mandatory percentages without justification.
 - Decide whether release notes alone suffice or a separate changelog is needed as release work begins.
