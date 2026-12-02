@@ -2,7 +2,9 @@
 
 **Deliver the smallest useful solution with sound engineering, proportionate assurance, and a clear path to professional product development.**
 
-> Status: Initial concept / working draft, December 2026. This document proposes a development model. It is not yet a ratified normative standard or a certification scheme.
+> Status: Initial concept / working draft, December 2026. This document introduces the proposed development model; it is not a ratified normative standard or a certification scheme.
+
+**Document guide:** [MANIFESTO.md](MANIFESTO.md) defines our enduring values. [CONCEPT.md](CONCEPT.md) explains the proposed mechanisms, decision authority, design rationale, open questions and pilot boundaries. This README is the project overview. Future ratified profile specifications will define conformance; existing applicable obligations remain in force.
 
 ## 1. Motivation
 
@@ -228,14 +230,14 @@ A new requirement should not be judged solely by how attractive it sounds or how
 | Class | Meaning | Default disposition |
 | --- | --- | --- |
 | A — Critical | Material safety, security, data integrity or correctness issue | Assess and resolve or contain before affected use or delivery |
-| B — Essential | Necessary to satisfy the original objective or acceptance conditions | Include the smallest sufficient solution; reassess the plan |
+| B — Essential | Necessary to satisfy a concrete existing acceptance condition or obligation | Include the smallest sufficient solution within authorization; replan when needed |
 | C — Beneficial | Useful improvement without a necessary role in the current objective | Defer by default; include only within an explicitly allowed change budget and risk boundary |
 | D — Future enhancement | Additional capability, platform or use case | Record in backlog |
 | E — Strategic change | Alters objective, architecture commitments, audience or lifecycle substantially | Require an explicit owner decision and possibly a profile change |
 
 Classification depends on context. Support for an additional input encoding is essential if the original input data uses that encoding, but optional if it serves only hypothetical future users.
 
-An issue can have both critical and strategic implications. In that case, contain the immediate risk without automatically authorizing a broader redesign. Assess the longer-term change separately.
+An issue can have both critical and strategic implications. In that case, contain the immediate risk without automatically authorizing a broader redesign. Assess the longer-term change separately. Necessity, urgency and authorization are distinct: a genuinely urgent new need may justify a scope decision but does not automatically authorize expansion. Link claims of necessity to an existing acceptance condition or obligation, and claims of criticality to a credible consequence.
 
 ### 10.3 When the brake must engage
 
@@ -250,7 +252,7 @@ The proposed mandatory review triggers are:
 - An agent proposes a new process artifact or development phase not required by the selected profile.
 - The project has met its Definition of Done and further work is proposed.
 
-These triggers require a short decision, not a committee, formal change request or separate assignment.
+These triggers require a short decision, not a committee, formal change request or separate assignment. Routine in-scope implementation and verification remain delegated; defer optional work by default and continue independent safe in-scope work when a material decision is pending.
 
 ### 10.4 Decision procedure
 
@@ -261,7 +263,8 @@ New requirement or proposed activity
   |     -> Contain or correct; block affected delivery if unresolved.
   |
   +-- Necessary for the agreed objective?
-  |     -> Include minimum sufficient work; replan if necessary.
+  |     -> Include minimum sufficient work within authorization;
+  |        replan if necessary.
   |
   +-- Within an explicitly permitted optional allowance,
   |   no new material commitments, and core delivery not at risk?
@@ -285,13 +288,13 @@ The same decision procedure governs two forms of expansion.
 | New interfaces or user groups | Formal assignments and approval stages |
 | Speculative architecture | New audit and metric systems |
 
-Required verification remains required. The process brake rejects unnecessary process artifacts, not valid technical evidence.
+Required verification remains required. The process brake rejects unnecessary process artifacts, not valid technical evidence. Credible adverse findings from optional checks must also be assessed according to their relevance and risk; neither automatic suppression nor automatic project expansion is justified.
 
 ### 10.6 Change budget
 
 An optional change budget may reserve a small portion of planned effort for minor improvements. For example, a four-hour R1 project could reserve roughly 10% for optional work. This percentage is an experiment, not a normative rule.
 
-The allowance is part of the total budget, not extra time. Estimate implementation, testing, documentation and foreseeable maintenance costs; approximate ranges are adequate. Track cumulative optional changes without introducing detailed timekeeping.
+The allowance is part of the total budget, not extra time. Estimate implementation, testing, documentation and foreseeable maintenance costs; approximate ranges are adequate. Distinguish planned effort from elapsed calendar time, and reserve capacity for verification and completion. Track cumulative optional changes without introducing detailed timekeeping or claiming elapsed time that cannot be measured.
 
 If no allowance has been agreed, optional additions go to the backlog unless explicitly approved. The allowance never authorizes a strategic change or an expansion of safety risk. Defect correction and necessary safeguards are not optional enhancements; they may still require an explicit budget or scope adjustment.
 
@@ -345,7 +348,7 @@ A typical R1 Definition of Done is satisfied when:
 - Essential user instructions and version information are available.
 - No unresolved issue prevents the intended safe use.
 
-Once these conditions are met, stop the current development increment and report the result. Optional ideas remain in the backlog. A known blocking failure must not be reported as a successful completion; distinguish implementation completion, verification completion and readiness for intended use when needed.
+Once these conditions are met, stop the current development increment and report the result, even if budget remains. Optional ideas remain in the backlog. Distinguish DONE, BLOCKED, INCOMPLETE and STOPPED outcomes as appropriate; missing required verification is not a pass. A known blocking failure must not be reported as successful completion. Distinguish implementation completion, verification completion and readiness for intended use. A subsequently discovered credible defect warrants risk assessment and, where necessary, containment or a new remediation increment.
 
 Delivery may mean a locally usable tool rather than a public release. The contract determines which evidence is required for each. Never imply comprehensive product qualification merely because a rapid increment was completed.
 
@@ -401,7 +404,7 @@ Recommendation: Defer; finish the agreed format first.
 Decision needed only if the owner wishes to expand this increment.
 ```
 
-An explicit change decision authorizes the agreed change, not unlimited follow-on expansion. Agents must not suppress diagnostics, invent successful verification results, or relax existing acceptance criteria to claim completion.
+An explicit change decision authorizes the agreed change, not unlimited follow-on expansion. Discussion, expressions of interest, backlog entries and silence are not implementation authorization. Where a new instruction materially changes the contract, state the impact and establish the revised scope before proceeding. Preserve the authorized baseline across agent handoffs. Agents must not suppress diagnostics, invent successful verification results, or relax existing acceptance criteria to claim completion.
 
 ## 15. Example delivery workflow
 
@@ -438,16 +441,7 @@ No empirical improvement is claimed at this stage. Compare real pilot experience
 
 ## 18. RDS manifesto
 
-- Solve the problem before expanding the product.
-- Distinguish code quality from process depth.
-- Use the smallest responsible development process.
-- Prefer simple, maintainable and testable implementations.
-- Make commitments explicit and avoid speculative ones.
-- Verify what matters; never conceal unresolved risks.
-- Document what users and maintainers need.
-- Protect the agreed scope and budget.
-- Preserve a truthful migration path.
-- Stop when done.
+The enduring values and ten principles of the RDS are maintained in [MANIFESTO.md](MANIFESTO.md). The design rationale and working decisions are maintained in [CONCEPT.md](CONCEPT.md).
 
 **Unlimited ideas. Limited implementation.**
 
