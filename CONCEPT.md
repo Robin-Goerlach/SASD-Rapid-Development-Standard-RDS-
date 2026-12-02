@@ -12,7 +12,7 @@ The central design question is: **What is the smallest responsible development p
 
 This document explains the mechanisms, their interactions, trade-offs and unresolved design questions. [README.md](README.md) introduces the project; [MANIFESTO.md](MANIFESTO.md) states enduring values. Neither the README nor this concept should become a competing normative specification. Once profile specifications are ratified, those specifications and their applicable common rules will define RDS conformance. The concept can then be baselined as rationale rather than maintained as a second standard.
 
-The planned specification consists of a shared CORE and separate R0, R1 and R2 profile documents. English is the proposed authoritative RDS language; stable requirement identifiers support precise communication, not a mandatory traceability matrix. Candidate rules become binding for a pilot only through an explicitly adopted, identifiable revision. A project does not automatically adopt later changes to RDS. For a pilot, an explicitly agreed Development Contract identifies the adopted revision and rules. Existing legal, security, contractual, repository and release obligations remain applicable. Conflicts with binding obligations must be resolved rather than silently interpreted away.
+The planned specification consists of a shared CORE and separate R0, R1 and R2 profile documents. English is the proposed authoritative RDS language; stable requirement identifiers support precise communication, not a mandatory traceability matrix. A named pilot explicitly adopts the complete CORE and selected profile at the same identifiable revision. Partial adoption is RDS-inspired development; it does not establish profile compliance. A project does not automatically adopt later changes to RDS. The Development Contract identifies the adopted revision, and unmet mandatory obligations remain visible. Pilot adoption is not ratification. Existing legal, security, contractual, repository and release obligations remain applicable. Conflicts with binding obligations must be resolved rather than silently interpreted away.
 
 ### Decision status
 
@@ -92,7 +92,7 @@ Record enough information to answer:
 - What actions and environments are actually authorized: editing, testing, installation, deployment, publication or live execution?
 - Which behaviors and acceptance conditions are required, and which are excluded?
 - What are the significant risks, required controls and verification?
-- What effort is planned, what optional allowance exists, and who can approve a change?
+- What effort is estimated, what limit or review boundary is authorized, what optional allowance exists, and who can approve a change?
 
 Acceptance conditions should describe observable behavior, supported input, output, failure behavior and forbidden side effects where relevant. A small input/output example can replace lengthy prose. Do not invent business semantics or material interface behavior from implementation convenience.
 
@@ -107,7 +107,7 @@ Target: Python 3, Debian; one internal user.
 Scope: Parse header and data, validate shape, produce JSON.
 Excluded: GUI, spreadsheet import, remote services, other platforms.
 Safety: Preserve source; never silently overwrite existing output.
-Effort: 3 hours planned; no optional change allowance.
+Effort: 3 hours estimated; owner authorizes up to 4 hours; no optional change allowance.
 Checks: Normal input, Unicode, malformed data, existing output.
 Delivery: Script, runnable checks, concise usage and limitations.
 Authority: Owner decides material changes to scope, profile or effort.
@@ -210,7 +210,7 @@ Necessary tests, security checks, defect correction and applicable release evide
 
 The effort budget represents a planning commitment. It is not a stopwatch automatically available to a coding agent, a guarantee of success or an authorization to skip checks.
 
-**PROPOSED:** distinguish estimated work effort, elapsed calendar time (when it matters), and remaining authorized effort. Include relevant owner review, integration and verification costs in the estimate; do not equate lines of code, number of prompts or agent tokens with elapsed human work.
+**PROPOSED:** distinguish estimated work effort, elapsed calendar time (when it matters), and remaining authorized effort. An estimate is not by itself a stop limit. Agree a limit or observable review boundary, including whether approval is required to continue; an agent without reliable time measurement can use a bounded work milestone instead. Include relevant owner review, integration and verification costs in the estimate; do not equate lines of code, number of prompts or agent tokens with elapsed human work.
 
 An optional change allowance is part of the total budget. Without an explicit allowance, the default is zero discretionary expansion. Required corrections are not charged against an optional-change allowance merely to make them disappear; their effort still affects the total plan. If necessary work cannot fit, report it and propose a revised plan.
 
@@ -228,7 +228,7 @@ Verification demonstrates that the agreed behavior works in its intended environ
 
 Use disposable fixtures, temporary directories and controlled execution where appropriate. Protect valuable data. Consider permissions, error propagation, input validation, concurrency, recovery, dependency trust and resource limits as relevant. Avoid claiming that a dry-run, a successful build or an unexecuted test proves safety.
 
-Acceptance integrity requires that expected results come from the agreed behavior, not the current implementation. Correct a demonstrably wrong test with a reason; do not remove, skip, weaken, reconfigure or rewrite a check merely to obtain a pass. Review relevant changes to tests and verification settings. Preserve existing supported behavior and distinguish pre-existing failures from newly introduced ones; a pre-existing blocker does not become acceptable merely because it predates the change. Verify the actual delivered state, identify it by commit or other suitable reference, and repeat affected checks after material changes. An exact build success is not a functional test.
+Acceptance integrity requires that expected results come from the agreed behavior, not the current implementation. Correct a demonstrably wrong test with a reason; do not remove, skip, weaken, reconfigure or rewrite a check merely to obtain a pass. Review relevant changes to tests and verification settings. Preserve existing supported behavior and distinguish pre-existing failures from newly introduced ones; a pre-existing blocker does not become acceptable merely because it predates the change. Verify the actual delivered state, including the relevant environment and build configuration. Establish that tested artifacts correspond to the intended source; a commit label alone does not establish that a binary was rebuilt. For changes to existing software, establish relevant baseline results where feasible and disclose missing baseline evidence. Repeat affected checks after material changes. An exact build success is not a functional test.
 
 Required checks must run or be explicitly reported as not run. Distinguish passed, failed, unavailable and not applicable. A required unavailable check is not a pass. Changing a required gate after a failure requires a legitimate, documented decision consistent with applicable obligations; it must not be a device to obtain a green result.
 
@@ -343,7 +343,8 @@ The concept is promising if it allows a developer and an agent to complete the o
 | Preservation of working software, acceptance integrity, execution authority and bounded repair | PROPOSED |
 | A–E classification and separate urgency assessment | PROPOSED |
 | Exact profile time references, 10% allowance and 75% checkpoint | EXPERIMENTAL |
-| Exact R0/R1 normative minima and R2 detailed obligations | OPEN |
+| R0/R1 candidate minima | PROPOSED — drafted and undergoing review |
+| R2 detailed obligations | OPEN |
 | Exact R3 relationship, reference version and compatibility analysis | OPEN |
 | Versioning and licensing policy for the ratified standard | OPEN |
 | Project initializer, automated selector, automated requirement management | DEFERRED |
