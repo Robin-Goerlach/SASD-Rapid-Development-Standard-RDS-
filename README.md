@@ -1,6 +1,8 @@
 # SASD Rapid Development Standard (RDS)
 
-**Deliver the smallest useful solution with sound engineering, proportionate assurance, and a clear path to professional product development.**
+**RDS shall be as professional in its design as the SASD Development Standard, while remaining as simple as possible in its application.**
+
+Deliver the smallest useful solution with sound engineering, proportionate assurance, and a clear path to professional product development.
 
 > Status: Initial concept / working draft, December 2026. This document introduces the proposed development model; it is not a ratified normative standard or a certification scheme.
 
@@ -10,7 +12,7 @@
 
 Not every software problem requires a software product. Sometimes a developer needs a small command-line utility, an administrative script, a data converter, a diagnostic program, or a short-lived research tool within an hour or an afternoon. It may never be used again, or it may become valuable enough to maintain for years.
 
-At SASD, two approaches have historically been available: informal ad hoc development and the comprehensive SASD Development Standard. Informal development can deliver quickly but may omit basic engineering safeguards. The comprehensive standard provides systematic engineering and qualification, but its process obligations can be disproportionate to a small, low-risk task.
+At SASD, two approaches have historically been available: informal ad hoc development and the comprehensive SASD Development Standard. Informal development can deliver quickly but may omit basic engineering safeguards. The comprehensive standard provides systematic engineering and qualification, including a [Quick Start](https://github.com/Robin-Goerlach/SASD-Development-Standard/blob/main/QUICKSTART.md), progressive disclosure and proportionate evidence. Even its applicable minimum requirements may exceed the needs of a bounded, low-risk task. RDS is a separate compact rule set, not just another introduction to the existing standard.
 
 RDS fills the gap. It introduces lightweight development profiles that preserve essential engineering discipline without automatically imposing the lifecycle of a fully managed software product.
 
@@ -69,7 +71,7 @@ The proposed SASD development model comprises four profiles. They differ in proc
 
 These time ranges are provisional planning aids, not eligibility rules, guarantees or maximum safe effort. The appropriate profile also depends on risk, complexity, intended users, expected maintenance, dependencies and external obligations.
 
-R0, R1 and R2 are the proposed lightweight profiles developed in this repository. R3 refers to the established SASD Development Standard, which remains authoritative for projects governed by it.
+R0, R1 and R2 are the proposed lightweight profiles developed in this repository. R3 refers to the established [SASD Development Standard](https://github.com/Robin-Goerlach/SASD-Development-Standard), which remains authoritative for projects governed by it. R3 is not a single SDS quality level: Minimum, Recommended and Production, technology profiles, size and risk classification remain separate SDS dimensions. No direct mapping from R0–R2 is implied. Its [project status](https://github.com/Robin-Goerlach/SASD-Development-Standard/blob/main/PROJECT-STATUS.md) identifies a specification candidate, not an already released stable 1.0.
 
 Conceptually, R3 may become the most comprehensive profile of one unified SASD development framework. Whether the existing standard is a strict superset of every RDS requirement remains to be established through an explicit comparison. This repository does not redefine or weaken it.
 
@@ -145,11 +147,13 @@ All profiles share a commitment to responsible engineering, applied in proportio
 3. Separate concerns where doing so improves understanding or testability.
 4. Use clear interfaces and explicit assumptions; avoid hidden global effects.
 5. Explain non-obvious decisions and constraints in comments or concise documentation.
-6. Minimize dependencies and unnecessary abstraction.
+6. Avoid unnecessary abstraction and prefer justified, trustworthy dependencies to either indiscriminate dependency use or avoidable bespoke implementation.
 7. Protect user data, credentials and existing system state.
 8. Verify behavior using evidence appropriate to risk and intended use.
 9. Make execution, build and test procedures understandable and repeatable to the extent required.
 10. State known limitations honestly and distinguish verified behavior from assumptions.
+
+When modifying software, preserve existing supported behavior and unrelated user changes. Identify the starting state, review the final diff and run relevant regression checks. Do not silently destroy work or weaken acceptance criteria to make an implementation appear correct.
 
 SOLID, separation of concerns and other architectural principles are tools for achieving these outcomes, not reasons to create unnecessary layers. A short script can have sound architecture without adopting a multi-package framework. Conversely, a small codebase is not necessarily a simple or low-risk system.
 
@@ -180,6 +184,7 @@ The contract identifies:
 - The planned effort and any agreed change allowance.
 - Required verification, documentation and completion criteria.
 - Who can approve changes to scope, budget or profile.
+- Authorized actions and environments, where relevant: development is not permission to install, deploy, publish or execute against live systems.
 
 Example (illustrative, not a mandatory template):
 
@@ -209,6 +214,8 @@ The Scope Guard also detects cumulative expansion. Ten small additions are not n
 
 If the agreed objective is still achievable without the proposed work, that work should not silently become part of the current delivery. Record the idea and apply the Requirement Brake.
 
+Reassess when repeated repairs or an unavailable prerequisite undermine a credible completion path. At the authorized limit or when meaningful progress stops, preserve the current state and report options instead of silently extending effort.
+
 Discovery of a defect or hidden prerequisite is not automatically scope creep. The original objective may require work that was not foreseeable during planning.
 
 ## 10. Requirement Brake
@@ -223,7 +230,7 @@ It is a brake on implementation, not on creativity. Developers are encouraged to
 2. Would deferring it create a material risk, violate an existing obligation, or cause a concrete and significant avoidable cost?
 3. Is the immediate benefit sufficient to justify the full additional implementation, verification, documentation and maintenance cost?
 
-A new requirement should not be judged solely by how attractive it sounds or how few lines of code it requires.
+A new requirement should not be judged solely by how attractive it sounds or how few lines of code it requires. A quick necessity, safety, proportionality and authorization check is usually enough; detailed classification is for material or uncertain decisions.
 
 ### 10.2 Proposed classification
 
@@ -327,6 +334,8 @@ For a typical R1 utility, a compact test set might cover:
 | Error path | Verify invalid inputs or predictable failure handling |
 | Safety case | Verify that forbidden side effects do not occur |
 
+Verify the delivered state, not an earlier revision. Derive expected results from the agreed behavior, not the current implementation; correct demonstrably wrong tests with a reason, never weaken them merely to get a pass. Review relevant test and configuration changes and preserve existing behavior. Required checks that are unavailable, skipped or unexecuted are not passes.
+
 Choose tests based on actual behavior and risk. Three or four tests cannot establish the correctness of an arbitrarily complex program. Additional independent checks, integration tests, static analysis, sanitizers or recovery exercises may be necessary.
 
 For tools that modify data, prefer bounded operations, explicit overwrite policies, isolated fixtures, dry-run modes where meaningful, and a recovery strategy appropriate to the consequences. A dry run is not proof of atomicity or absence of all side effects.
@@ -425,7 +434,7 @@ A checkpoint around three quarters of planned effort may help identify threatene
 
 This repository is the initial home of the SASD Rapid Development Standard. It is deliberately separate from the existing SASD Development Standard during conceptual development and practical validation.
 
-The initial work is to establish common engineering principles, define practical R0 and R1 profiles, outline R2, describe the R3 relationship, and validate the Scope Guard, Requirement Brake, completion criteria and migration approach.
+The initial work is to establish a shared CORE with stable requirement IDs and separate R0 and R1 profile specifications, outline R2, describe the R3 relationship, and validate the Scope Guard, Requirement Brake, completion criteria and migration approach. English is the intended normative language of RDS; adoption and ratification are separate from draft publication. A project adopts an identifiable revision, not an automatically changing branch. A concise Quick Start will guide application without requiring developers to read the full design rationale. R2 is deferred until the initial profiles provide useful practical evidence.
 
 The following remain outside the initial implementation scope: a project initializer, automated profile selector, requirements management software, extensive audit infrastructure, mandatory metric collection, a full template library and repository consolidation.
 
