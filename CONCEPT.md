@@ -317,6 +317,8 @@ Profiles may be skipped. A completed R1 tool may remain R1 if its use remains ap
 
 Retrospective documentation must describe actual history honestly. A later review may establish present adequacy; it cannot establish that a historical review took place.
 
+The informative [migration bridge](MIGRATION.md) identifies the SDS reference revision, classification, evidence reuse and existing legacy migration process. It does not change either standard's authority or provide an automatic equivalence mapping.
+
 ## 10. AI-assisted development and handoffs
 
 The owner owns the objective and material commitments; the developer or agent owns competent execution within authorization. The agent should exercise initiative in implementation, not invent new objectives.
@@ -423,6 +425,25 @@ Retain the activated contract and revision, actual result/commands/check outcome
 
 The owner may later authorize a separate maintenance increment on the actual P1 baseline. Its acceptance should preserve existing defaults and require relevant regression evidence, e.g. for an explicitly approved output-formatting option. Do not implement that option during P1 or treat this example as an authorization. The maintenance contract depends on the actual delivered state and review results.
 
+### 13.3 R2 design boundary — OPEN, not available for adoption
+
+R2 is a hypothesis about the gap between a bounded rapid increment and a project requiring the applicable SDS. Its possible value is coordination of several dependent increments and preservation of longer-lived commitments, not greater code quality by definition or additional documents for their own sake. A large number of individually suitable R1 increments does not alone establish an R2 need; their aggregate scope and risk still matter. The earlier 1–5 day range remains an experimental planning reference, never an eligibility rule.
+
+| Candidate need | Possible smallest addition to CORE/R1, subject to validation |
+| --- | --- |
+| Interdependent increments | One maintained project objective, prioritized increments and explicit shared constraints |
+| Interfaces and persistent formats | Identified contracts, compatibility decisions and relevant recovery evidence |
+| Multiple components | Compact architecture and dependency overview, decisions where consequential |
+| Cumulative change | Reassess project-level risks, commitments and verification across increments |
+| Parallel agents | Clear ownership boundaries, integration baseline and conflict resolution |
+| Repeated deliveries | Reproducible release steps, integrated checks and appropriate maintenance responsibility |
+
+These are questions, not requirements. CORE and R1 already address many of these outcomes proportionately. R2's actual inheritance model, minimum obligations and eligibility remain undecided. Any additional rule needs a demonstrated gap that cannot be handled adequately through CORE/R1 or an already applicable SDS process. Existing SDS obligations remain binding; R2 must not become a substitute for them.
+
+A useful later evaluation would compare three realistic paths for the same moderately complex task: multiple bounded R1 increments, a provisional R2 coordination model, and the relevant SDS Minimum or Recommended entry path. Compare decision clarity, safety, integration evidence and actual process overhead where measurable. No production deployment, new tooling, mandatory metric system or implementation is authorized by this example. P0–P2 alone do not validate R2.
+
+Consider releasing CORE/R0/R1 first if R2's incremental value is not yet demonstrated. The owner decides the release scope after independent review and adequate practical evidence.
+
 ## 14. Decisions and boundaries
 
 | Topic | Status |
@@ -438,7 +459,7 @@ The owner may later authorize a separate maintenance increment on the actual P1 
 | Exact profile time references, 10% allowance and 75% checkpoint | EXPERIMENTAL |
 | R0/R1 candidate minima | PROPOSED — drafted and undergoing review |
 | R2 detailed obligations | OPEN |
-| Exact R3 relationship, reference version and compatibility analysis | OPEN |
+| R3 relationship and targeted migration analysis | Informative bridge drafted; applicability governance and full target assessment OPEN |
 | Versioning and licensing policy for the ratified standard | OPEN |
 | Project initializer, automated selector, automated requirement management | DEFERRED |
 | Extensive metrics and audit infrastructure for RDS | DEFERRED |
@@ -459,6 +480,6 @@ The concept is sufficiently developed for owner review and bounded pilot plannin
 
 This initial document provides candidate mechanisms for those purposes. It does not assert owner acceptance, successful practical validation, conformance to the established SASD Development Standard or readiness for unrestricted normative use.
 
-The shared CORE and R0/R1 candidate profiles are drafted and consolidated. The next milestone is independent review and controlled pilots. Independent review and actual pilot evidence are distinct from conceptual review. Derive the Quick Start from those rules; do not expand the concept to cover every hypothetical situation. R2 and the R3 compatibility analysis can follow when justified. No initializer, formal audit framework, extra repository or separate assignment hierarchy is required for this increment.
+The shared CORE and R0/R1 candidate profiles are drafted and consolidated. The next milestone is independent review and controlled pilots. Independent review and actual pilot evidence are distinct from conceptual review. Derive the Quick Start from those rules; do not expand the concept to cover every hypothetical situation. R2 remains a design hypothesis; the initial R3 bridge is documented, while actual migration and applicability governance remain open. No initializer, formal audit framework, extra repository or separate assignment hierarchy is required for this increment.
 
 **The RDS must demonstrate its own principle: minimum necessary process, appropriate engineering quality, and a deliberate stop at the agreed outcome.**
