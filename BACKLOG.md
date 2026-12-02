@@ -6,11 +6,23 @@ This is a compact planning aid, not a schedule, normative specification or imple
 
 | Item | Status | Completion condition |
 | --- | --- | --- |
-| Common baseline | Candidate written; review pending | CORE contains clear shared safeguards and no unnecessary process obligations. |
-| R0 and R1 | Candidates written; review pending | Separate compact candidate profiles agree with CORE and can be used without reading the full concept. |
-| Entry path | Draft written; review pending | Quick Start explains selection, contract, brake, checks and completion without adding requirements. |
+| Common baseline | Initial author review; policy decisions and independent review pending | CORE contains clear shared safeguards and no unnecessary process obligations. |
+| R0 and R1 | Initial author review; policy decisions and independent review pending | Separate compact candidate profiles agree with CORE and can be used without reading the full concept. |
+| Entry path | Draft checked against candidate rules; further review pending | Quick Start explains selection, contract, brake, checks and completion without adding requirements. |
 | Independent review | Open | A reviewer who did not author the draft evaluates consistency, ambiguity and realistic failure cases. |
 | Controlled pilots | Open | R0 and R1 tasks and a maintenance scenario produce actual evidence of usability, verification and effort. |
+
+## Candidate review — decisions to resolve before pilot adoption
+
+The initial author review clarified existing stop, handoff and regression wording and removed an R0 ambiguity. The following are design questions, not approved requirements:
+
+- Adoption integrity: distinguish adoption of the complete applicable CORE/profile pair at one revision from a custom experiment using selected rules; decide the terminology for conformance and exceptions.
+- Contract completeness: decide how explicitly CORE must retain exclusions, required checks and authorized action boundaries, including for R0. Keep one compact record, not another template hierarchy.
+- Verification evidence: clarify sufficient starting-state evidence for modifications, treatment of pre-existing failures, and how to identify the tested executable or source and its relevant environment.
+- Eligibility: determine whether a short risk screen and a clear response when essential automation is infeasible are sufficient for R0/R1. Do not invent a numeric risk score or silently waive R1 automated checks.
+- Effort: distinguish a planning estimate from an authorized limit in the contract and pilot handoff; avoid requiring unavailable time measurements.
+
+Independent review and actual pilot evidence are still outstanding.
 
 ## Open decisions before stable release
 
