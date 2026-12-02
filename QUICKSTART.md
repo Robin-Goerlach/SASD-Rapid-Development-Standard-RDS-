@@ -23,7 +23,7 @@ Profile and adopted revision:
 Intended users, environment and delivery:
 In scope / excluded:
 Risks, safeguards and authorized actions:
-Effort estimate / authorized limit or review boundary / optional allowance:
+Effort estimate / limit or review boundary (who may continue) / optional allowance:
 Required checks and completion:
 Owner / decision authority:
 ```
@@ -38,7 +38,7 @@ Development permission is not installation, production execution or publication 
 
 ## 4. Verify and stop
 
-Check the actual delivered source or built artifact in its relevant environment against acceptance conditions, relevant regression, failure and safety behavior. A stale build is not evidence. Never adjust tests just to conceal incorrect results. Report actual results, missing checks, limitations and the delivered state. A required unavailable check is not a pass.
+Check the actual delivered source or built artifact in its relevant environment against acceptance conditions, relevant regression, failure and safety behavior. A stale build is not evidence. Never adjust tests just to conceal incorrect results. Report actual results, missing checks, limitations and the delivered state. Failed or missing required checks and other unmet mandatory obligations block DONE. A short existing test record or handoff may suffice; no separate compliance matrix is required.
 
 When done, stop even if effort remains. Otherwise report BLOCKED, INCOMPLETE or STOPPED as appropriate. Further optional ideas belong in a separate authorized increment.
 
