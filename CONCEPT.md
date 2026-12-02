@@ -232,13 +232,61 @@ Acceptance integrity requires that expected results come from the agreed behavio
 
 Required checks must run or be explicitly reported as not run. Distinguish passed, failed, unavailable and not applicable. A required unavailable check is not a pass. Changing a required gate after a failure requires a legitimate, documented decision consistent with applicable obligations; it must not be a device to obtain a green result.
 
-### 8.2 Definition of Done and outcome states — PROPOSED
+### 8.2 Evidence review — informative, not additional requirements
+
+The following author-review examples associate every candidate requirement ID with possible evidence. They test whether the obligation is observable without imposing a compliance matrix, a new document, a prescribed tool or a separate review ceremony. Use the actual adopted CORE/profile wording for decisions. Evidence is contextual: a listed artifact is not sufficient merely because it exists, and other equally adequate evidence is acceptable. For conditional obligations, the triggering facts matter; a missing event or record is not proof of compliance. Do not invent evidence or claim that an unavailable check passed. A single contract, source/diff, test output and handoff can cover many IDs.
+
+| CORE ID | Possible evidence or review observation |
+| --- | --- |
+| RDS-CORE-001 | Accessible authorized contract, fixed revision, acceptance examples, authority and boundary; traceable material amendments. |
+| RDS-CORE-002 | Short suitability rationale covering the relevant risk and lifecycle dimensions; reassessment if use changes. |
+| RDS-CORE-003 | Authorized action/environment boundaries compared with actual operations and releases. |
+| RDS-CORE-004 | Material assumptions and their resolution; routine decisions reflected in the code. |
+| RDS-CORE-005 | Source review for clarity, responsibilities, error paths and absence of speculative scope; behavior checks. |
+| RDS-CORE-006 | Relevant safeguards and checks for data protection, privileges and side effects; safe fixtures. |
+| RDS-CORE-007 | Starting state/local changes, baseline results or disclosed limits, final diff, regressions and recovery route where needed. |
+| RDS-CORE-008 | Dependency/version information and proportionate provenance, license, risk and compatibility assessment. |
+| RDS-CORE-009 | Retained source, usage, assumptions and relevant verification knowledge; review of unnecessary future abstractions. |
+| RDS-CORE-010 | Actual deviations or proposals compared with contract; reassessments where triggered. |
+| RDS-CORE-011 | Material change decision with necessity, impact, authority and cumulative allowance; actual scope compared with agreement. |
+| RDS-CORE-012 | Relevant findings, triage, containment or blocked delivery and authorized follow-up. |
+| RDS-CORE-013 | Agreed effort boundary, credible progress, reassessment or stop record if triggered; no invented timing. |
+| RDS-CORE-014 | Actual checks and results against agreed behavior and relevant failure/safety conditions. |
+| RDS-CORE-015 | Acceptance baseline, test/configuration diff and reason for any correction or approved change. |
+| RDS-CORE-016 | Source/artifact identity, environment, applicable build/configuration and actual results; rechecks or justified rebuild equivalence. |
+| RDS-CORE-017 | Handoff with result, evidence, limitations and outcome consistent with mandatory obligations and risk. |
+| RDS-CORE-018 | Completion or interruption report; subsequent work only within appropriate authority. |
+| RDS-CORE-019 | Handoff baseline, current work state, decisions and relevant checks; review of concurrent changes. |
+| RDS-CORE-020 | Authorized change and target revision, gap assessment and retained findings; substantiated conformance claims. |
+
+| Profile ID | Possible evidence or review observation |
+| --- | --- |
+| RDS-R0-001 | Bounded objective, failure consequences and feasible controls in the short suitability rationale. |
+| RDS-R0-002 | Accessible compact CORE agreement. |
+| RDS-R0-003 | Identified script, direct command and essential usage/safety instructions. |
+| RDS-R0-004 | Observed practical results against acceptance, including necessary automated checks. |
+| RDS-R0-005 | Retained result and usage/verification knowledge; additional artifacts if required by obligations. |
+| RDS-R0-006 | Reassessment when use or commitments exceed suitability. |
+| RDS-R1-001 | Compact agreement including supported behavior and relevant failure/safety conditions. |
+| RDS-R1-002 | Version-controlled source and relevant history. |
+| RDS-R1-003 | Build/run mechanism, dependency constraints and source review of responsibilities. |
+| RDS-R1-004 | Valid/invalid input and failure tests, diagnostics and CLI exit status where applicable. |
+| RDS-R1-005 | CLI help/version output checked against actual behavior and version. |
+| RDS-R1-006 | Automated checks/results covering required scope; regression and complementary evidence as needed. |
+| RDS-R1-007 | Repeatable test command and necessary risk-based check results for the delivered state. |
+| RDS-R1-008 | Concise usage/build/test/dependency/version/limitations information and necessary code comments. |
+| RDS-R1-009 | Final change review, delivered revision and CORE handoff. |
+| RDS-R1-010 | Reassessment and explicit adoption decision when the context changes materially. |
+
+These examples have been checked against the candidate by its author; they have not been independently reviewed or demonstrated in actual pilots. The question for pilot validation is whether ordinary project artifacts provide sufficient evidence with minimal overhead.
+
+### 8.3 Definition of Done and outcome states — PROPOSED
 
 Completion is specific to the authorized delivery, not the theoretical completeness of the software product.
 
 | Outcome | Meaning |
 | --- | --- |
-| DONE | Agreed behavior, required verification and delivery conditions satisfied; no known blocking issue |
+| DONE | Applicable mandatory obligations, agreed acceptance and delivery conditions satisfied; no known blocking issue |
 | BLOCKED | A necessary decision, dependency, risk resolution or verification prevents completion |
 | INCOMPLETE | Authorized work remains unfinished or required evidence is missing |
 | STOPPED | Owner ends the increment without claiming successful completion; record what remains |
@@ -366,6 +414,6 @@ The concept is sufficiently developed for owner review and bounded pilot plannin
 
 This initial document provides candidate mechanisms for those purposes. It does not assert owner acceptance, successful practical validation, conformance to the established SASD Development Standard or readiness for unrestricted normative use.
 
-The next milestone is a reviewable shared CORE and compact R0/R1 profiles, followed by controlled pilots. Independent review and actual pilot evidence are distinct from conceptual review. Derive the Quick Start from those rules; do not expand the concept to cover every hypothetical situation. R2 and the R3 compatibility analysis can follow when justified. No initializer, formal audit framework, extra repository or separate assignment hierarchy is required for this increment.
+The shared CORE and R0/R1 candidate profiles are drafted and consolidated. The next milestone is independent review and controlled pilots. Independent review and actual pilot evidence are distinct from conceptual review. Derive the Quick Start from those rules; do not expand the concept to cover every hypothetical situation. R2 and the R3 compatibility analysis can follow when justified. No initializer, formal audit framework, extra repository or separate assignment hierarchy is required for this increment.
 
 **The RDS must demonstrate its own principle: minimum necessary process, appropriate engineering quality, and a deliberate stop at the agreed outcome.**
