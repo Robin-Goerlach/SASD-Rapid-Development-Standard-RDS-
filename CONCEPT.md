@@ -1,0 +1,348 @@
+# SASD Rapid Development Standard — Concept
+
+> Status: Working design, December 2026. This is a non-normative design document for discussion and controlled pilot use. No statement in this document establishes conformance to a ratified RDS profile or replaces an applicable SASD Development Standard obligation.
+
+## 1. Purpose and document boundaries
+
+The Rapid Development Standard (RDS) fills the gap between unstructured ad hoc programming and comprehensive software product engineering. Its objective is to shorten the time to a useful, safe, working solution by reducing unnecessary process and preventing uncontrolled commitments, not by accepting careless engineering.
+
+The central design question is: **What is the smallest responsible development process that can deliver the agreed result?**
+
+This document explains the mechanisms, their interactions, trade-offs and unresolved design questions. [README.md](README.md) introduces the project; [MANIFESTO.md](MANIFESTO.md) states enduring values. Neither the README nor this concept should become a competing normative specification. Once profile specifications are ratified, those specifications and their applicable common rules will define RDS conformance. The concept can then be baselined as rationale rather than maintained as a second standard.
+
+For a pilot, an explicitly agreed Development Contract identifies the concept revision and proposed rules adopted for that pilot. Existing legal, security, contractual, repository and release obligations remain applicable. Conflicts with binding obligations must be resolved rather than silently interpreted away.
+
+### Decision status
+
+- **FOUNDATION:** Direction explicitly supported by the project discussions, not yet a ratified requirement.
+- **PROPOSED:** Candidate mechanism or interpretation requiring owner review and validation.
+- **EXPERIMENTAL:** Optional pilot hypothesis, not a default obligation.
+- **OPEN:** A decision remains unresolved.
+- **DEFERRED:** Outside the current concept increment.
+
+These labels do not imply formal approval, certification or a need for a separate decision database.
+
+## 2. Problem and design constraints
+
+A small task may expand through additional features, support environments, architectural ambitions, tests, documentation and formal release evidence. Each addition can be reasonable in isolation while the aggregate defeats the original purpose. AI-assisted development amplifies this effect because proposals and artifacts are easy to generate but their downstream costs are not eliminated.
+
+The standard must address both under-engineering and over-engineering. It must not mistake a small codebase for a low-risk system, a quick implementation for a safe release, or extensive documentation for good engineering.
+
+Design constraints:
+
+- The process must remain proportional to the agreed objective and actual risk.
+- No fixed test count, timebox or documentation limit may override a necessary safeguard.
+- A project may remain small indefinitely; promotion is an option, not an expectation.
+- Reusability must not require speculative generalization.
+- New mechanisms must justify their immediate utility, including mechanisms proposed for RDS itself.
+- Human and AI developers must be able to apply the model without maintaining a large parallel administrative system.
+
+The originating practical experience is summarized in the README. This concept deliberately avoids project-specific requirements, private implementation details and conclusions about the merits of any ongoing development.
+
+## 3. Development model and profile selection
+
+**FOUNDATION:** R0 through R3 form one conceptual family of development profiles. They are not four grades of developer competence or code quality.
+
+| Profile | Primary intent | Typical evidence | Planning reference |
+| --- | --- | --- | --- |
+| R0 — Emergency | Resolve a narrow, bounded problem | A short task statement, a practical verification and essential usage/safety notes | 15–60 minutes |
+| R1 — Rapid | Deliver a small, maintainable tool | Compact contract, core automated tests, reproducible execution and concise usage instructions | 1–4 hours |
+| R2 — Managed | Sustain a more substantial tool or application | Structured requirements, broader verification and explicit maintenance commitments | 1–5 working days as initial horizon |
+| R3 — Standard | Comprehensive product engineering | Evidence required by the applicable SASD Development Standard | Project-specific |
+
+The planning references are **EXPERIMENTAL**, not selection thresholds. R2's precise obligations are **OPEN**. R3 is governed by the existing standard, not redefined here. Whether R3 is a strict superset of every RDS obligation is also open.
+
+### 3.1 Selection procedure — PROPOSED
+
+First establish the intended outcome and use environment. Identify the consequences of failure, exposure of data or privileges, reversibility, user population, maintenance expectations and existing obligations. Select the least burdensome profile capable of satisfying those conditions, and add necessary risk-specific controls.
+
+Time is a constraint on the solution, not evidence that a profile is appropriate. A ten-line production database migration may require substantial protection. A lengthy isolated research experiment may not need formal product lifecycle management.
+
+Examples:
+
+| Intended use | Initial candidate | Important qualification |
+| --- | --- | --- |
+| Read-only one-off transformation of disposable data | R0 | Check output and preserve source data |
+| Local file converter used repeatedly | R1 | Validate inputs and prevent unintended overwrites |
+| Shared tool with a maintained persistent format | R2 | Consider compatibility and recovery obligations |
+| Utility that modifies live production state with broad privileges | Risk review first | Isolation, recovery, authorization and appropriate assurance may rule out R0/R1 |
+| Existing product governed by R3 | R3 | A small change does not remove existing obligations |
+
+No numerical score is necessary. A risk or contractual constraint can override all other indicators. If uncertainty cannot be resolved cheaply, narrow the intended use, isolate the experiment or select a more appropriate profile. An unsafe task does not become permissible merely by changing its profile label.
+
+### 3.2 Common engineering baseline — FOUNDATION
+
+All profiles retain correctness for supported behavior, clear responsibilities, readable code, understandable error handling, appropriate safety, honest verification and a reasonable path to maintenance. Apply these principles proportionately. A single file with a few functions can be the right architecture.
+
+For R1, a simple build/run and test command, version control, concise README, and useful CLI help and version information are expected candidates for the baseline. Verbose output is justified by diagnostic need. The common baseline concerns outcomes, not mandatory directories, frameworks or abstractions.
+
+## 4. Development Contract — PROPOSED
+
+The contract is the operational reference point for the current increment. It may be contained in the initial task, an existing project document or a few lines in a file. It is not a legal contract or a mandatory document hierarchy.
+
+Record enough information to answer:
+
+- What outcome and delivery type are authorized (local experiment, internal use, public release)?
+- Which profile and revision or applicable standard apply?
+- Who uses the result, and on which target environment?
+- Which behaviors and acceptance conditions are required, and which are excluded?
+- What are the significant risks, required controls and verification?
+- What effort is planned, what optional allowance exists, and who can approve a change?
+
+The baseline must be available to the developer or agent across handoffs. A task may use an existing Git revision or task reference; a separate numbering scheme is unnecessary.
+
+Illustrative R1 contract:
+
+```text
+Objective: Convert a defined UTF-8 CSV format to JSON locally.
+Profile: R1 pilot, agreed concept revision.
+Target: Python 3, Debian; one internal user.
+Scope: Parse header and data, validate shape, produce JSON.
+Excluded: GUI, spreadsheet import, remote services, other platforms.
+Safety: Preserve source; never silently overwrite existing output.
+Effort: 3 hours planned; no optional change allowance.
+Checks: Normal input, Unicode, malformed data, existing output.
+Delivery: Script, runnable checks, concise usage and limitations.
+Authority: Owner decides material changes to scope, profile or effort.
+Done: Required behavior verified and safe for the stated local use.
+```
+
+The developer may choose routine implementation details within these constraints. A contract need not enumerate every internal function or ordinary bug fix. It must not be retroactively expanded simply to make unapproved work appear in scope.
+
+If an essential constraint is unknown, make a conservative assumption only when doing so is safe and reversible. State it; ask for an owner decision when the assumption materially changes use, risk or acceptance.
+
+## 5. Scope Guard — FOUNDATION and proposed operation
+
+The Scope Guard detects changes to commitments. It compares proposed work and discovered facts with the currently authorized contract. It does not impose a new approval for ordinary in-scope decisions.
+
+Relevant signals include new user-visible behavior, environments, dependencies, trust boundaries, privileges, persistent formats, compatibility commitments, architectural subsystems, significant refactoring, extra process artifacts, threatened delivery and cumulative optional effort.
+
+Apply the guard when a material signal occurs, not before every line of code. Routine decomposition, ordinary debugging and small implementation choices required by the contract remain delegated. If a concern is already in scope, handle it normally unless new risk, cost or obligations invalidate the plan.
+
+The guard detects a deviation; the Requirement Brake decides its treatment.
+
+## 6. Requirement Brake — FOUNDATION and proposed decision model
+
+**Unlimited ideas. Limited implementation.**
+
+The brake must distinguish a good idea from a justified immediate requirement. It must also distinguish a newly discovered obligation from a voluntary expansion. It is not a blanket prohibition against new requirements and must never prevent needed risk mitigation.
+
+### 6.1 Classify the reason, then assess authority
+
+| Class (proposed) | Question | Default disposition |
+| --- | --- | --- |
+| A — Critical | Would omission create an unacceptable safety, security, integrity or material correctness risk in the intended use? | Contain or correct; block affected delivery if unresolved |
+| B — Essential | Is this necessary to satisfy a concrete existing acceptance condition or obligation? | Perform the minimum adequate work within authority; replan when needed |
+| C — Beneficial | Is there a concrete immediate benefit, but the original result remains acceptable without it? | Defer unless explicitly allowed and affordable |
+| D — Future enhancement | Does it add a capability, use case or commitment beyond the current objective? | Defer by default |
+| E — Strategic change | Does it materially change the objective, architecture, intended users or lifecycle? | Explicit owner decision before expansion |
+
+The classes are not a severity ranking or mutually exclusive technical taxonomy. A critical issue can also expose a strategic change. In that case A determines the immediate safety action, while E determines authority for the broader work. Do not select the least restrictive label.
+
+An essential classification must identify the specific acceptance condition or obligation. A critical classification must identify the credible failure, affected asset or user and consequence. Uncertainty may itself justify safe containment or investigation; it is not evidence that a speculative redesign is required.
+
+### 6.2 Urgency is a separate dimension — PROPOSED
+
+A new business or operational need may be genuinely urgent even if it is outside the original objective. Conversely, an important future improvement may not be urgent today.
+
+Ask what happens if the proposed change waits until the next increment, who is affected, whether a real deadline or dependency exists, and whether a smaller temporary solution is sufficient. Distinguish evidence from conjecture.
+
+Urgency can justify a decision to change priorities. It does not itself authorize a new requirement. The owner may exchange scope, approve a separate increment, extend the effort or change the profile. A necessary safety response may require immediate containment without waiting for approval of the permanent solution.
+
+### 6.3 Operational decision sequence — PROPOSED
+
+1. **Check obligations and safety.** Identify credible blockers and applicable requirements. Prevent unsafe use or unsupported release claims.
+2. **Check necessity.** Can the authorized objective be achieved correctly and safely without this work? Identify the exact reason if not.
+3. **Check impact.** Consider implementation, verification, documentation, integration, dependencies, future maintenance, uncertainty and cumulative effects.
+4. **Check authority.** Does the contract permit this work, and can it be performed without endangering the core delivery or changing material commitments?
+5. **Decide.** Continue in scope, contain a risk, defer, request a material decision, or replan. Stop only the affected work if independent authorized work can safely continue.
+
+The assessment should ordinarily take a few sentences. Routine decisions need no brake report. A material decision can be captured in an existing chat, issue or short contract amendment. Do not require a separate ticket or ceremony for every idea.
+
+### 6.4 Authority and delegation — PROPOSED
+
+| Situation | Developer or agent authority |
+| --- | --- |
+| Routine in-scope implementation and verification | Proceed autonomously |
+| Necessary correction within the agreed constraints | Proceed autonomously |
+| Credible new risk | Contain affected operation, report and perform bounded in-scope investigation |
+| Necessary work exceeds constraints or changes commitments | Report and seek revised authorization; do not silently expand |
+| Minor beneficial change | Proceed only if covered by an explicitly agreed allowance and all guard conditions |
+| Optional change without an allowance | Defer; no approval request required unless the owner wishes to pursue it |
+| Material change or profile change | Explicit owner decision |
+| Owner unavailable | Preserve the baseline; continue independent safe in-scope work or report a blocked outcome |
+
+An owner's question, expression of interest, brainstorming contribution or approval of a discussion is not by itself authorization to implement. Clear instructions to implement a specific change are authorization for that change, not unrelated additions. If they conflict with the current contract materially, the developer or agent should state the impact and establish the revised scope before proceeding. An explicitly agreed standing delegation may cover limited decisions; silence does not create delegation.
+
+Authorization cannot waive an applicable external obligation or make unresolved unacceptable risk acceptable. A timebox must not compel an unsafe operation.
+
+### 6.5 Functional and process expansion
+
+The same rule applies to features and engineering activities. An extra target platform, GUI, data format or plugin architecture can expand scope; so can an unrequested assignment hierarchy, broad qualification campaign or documentation program.
+
+Necessary tests, security checks, defect correction and applicable release evidence are not optional simply because they are expensive. When an exploratory check reveals a credible material defect, triage the finding; do not ignore it because the check was originally optional. Conversely, a diagnostic warning is not automatically proof of a release-blocking defect or justification for a broad remediation campaign.
+
+### 6.6 Compact decision examples
+
+| Case | Treatment |
+| --- | --- |
+| Valid required UTF-8 data is corrupted | A or B depending on consequences; correct the supported behavior |
+| TSV support would take little time but has no agreed immediate user | C or D; defer by default |
+| A customer now needs TSV by a real deadline | New requirement with concrete urgency; owner may exchange scope or approve another increment |
+| A backup tool can overwrite the only existing copy | A; contain and fix before affected use |
+| A code analyzer identifies a possible defect | Triage the evidence and relevance; do not suppress a required check or blindly expand scope |
+| New platform support would require more native tests | D or E; no implicit commitment |
+| Agent proposes a reusable framework for a single task | D or E; apply process and architecture brake |
+| All acceptance conditions pass; another improvement is proposed | Stop current increment; new work requires a separate decision |
+
+## 7. Effort and change allowance
+
+The effort budget represents a planning commitment. It is not a stopwatch automatically available to a coding agent, a guarantee of success or an authorization to skip checks.
+
+**PROPOSED:** distinguish estimated work effort, elapsed calendar time (when it matters), and remaining authorized effort. Include relevant owner review, integration and verification costs in the estimate; do not equate lines of code, number of prompts or agent tokens with elapsed human work.
+
+An optional change allowance is part of the total budget. Without an explicit allowance, the default is zero discretionary expansion. Required corrections are not charged against an optional-change allowance merely to make them disappear; their effort still affects the total plan. If necessary work cannot fit, report it and propose a revised plan.
+
+**EXPERIMENTAL:** a 10% allowance and a review near 75% of the planned effort may be useful for some R1 pilots. They are not mandatory thresholds. Use rough ranges if reliable time measurement is unavailable. Reserve effort for completion and verification before considering optional improvements.
+
+Track cumulative optional work with a short note if needed. If estimating it becomes more expensive than the change itself, prefer deferral. No automatic budget increase, silent deadline extension or fabricated time accounting is permitted by the proposed model.
+
+## 8. Verification and completion
+
+### 8.1 Risk-based verification — FOUNDATION
+
+Verification demonstrates that the agreed behavior works in its intended environment and that relevant safeguards are effective. R1's suggested three to four core tests typically address a normal case, a boundary, failure handling and prohibited side effects. These are categories, not a quota. More checks are needed when distinct behaviors or actual risks warrant them; fewer may suffice where a category genuinely does not apply and the contract permits it.
+
+Use disposable fixtures, temporary directories and controlled execution where appropriate. Protect valuable data. Consider permissions, error propagation, input validation, concurrency, recovery, dependency trust and resource limits as relevant. Avoid claiming that a dry-run, a successful build or an unexecuted test proves safety.
+
+Required checks must run or be explicitly reported as not run. Distinguish passed, failed, unavailable and not applicable. A required unavailable check is not a pass. Changing a required gate after a failure requires a legitimate, documented decision consistent with applicable obligations; it must not be a device to obtain a green result.
+
+### 8.2 Definition of Done and outcome states — PROPOSED
+
+Completion is specific to the authorized delivery, not the theoretical completeness of the software product.
+
+| Outcome | Meaning |
+| --- | --- |
+| DONE | Agreed behavior, required verification and delivery conditions satisfied; no known blocking issue |
+| BLOCKED | A necessary decision, dependency, risk resolution or verification prevents completion |
+| INCOMPLETE | Authorized work remains unfinished or required evidence is missing |
+| STOPPED | Owner ends the increment without claiming successful completion; record what remains |
+
+These are useful reporting terms, not a mandatory state machine. An implementation may be code-complete while verification remains incomplete. A local experimental result may be usable under its limited contract but not ready for unrestricted deployment. Partial delivery is not DONE for the original contract unless the owner explicitly revises the objective and the revised result satisfies all applicable conditions.
+
+Stop When Done means no unsolicited additional work, including use of leftover budget. It does not prevent response to a subsequently discovered credible defect. Such a defect is a new issue: warn or contain affected use as necessary and handle remediation as a separately authorized or already obligated increment.
+
+A minimal handoff states what was delivered, the actual verification results, limitations, and whether the agreed objective is complete. It may be a short message and links to the existing code/tests rather than a new report file.
+
+## 9. Minimum Commitment and Migration by Design
+
+**FOUNDATION:** preserve the option of later professional development without paying for hypothetical future requirements.
+
+Choose clear names, small cohesive functions, explicit assumptions, understandable interfaces, minimal dependencies and separable logic where this improves current maintainability. Keep actual source and relevant evidence accessible. A simple direct implementation is acceptable; avoid premature interfaces, backend frameworks and placeholder modules.
+
+Migration readiness is not future compatibility. Do not promise that arbitrary future requirements will fit the present architecture. Do not require dormant extension points merely to demonstrate compliance with the concept.
+
+### 9.1 Promotion procedure — PROPOSED
+
+1. Capture the current baseline and intended new use.
+2. Identify the applicable target profile and exact standard revision.
+3. Perform a gap analysis of architecture, behavior, obligations, risk and evidence.
+4. Reuse artifacts and code only where their adequacy and provenance can be established.
+5. Introduce missing controls and resolve blocking findings before claiming target conformance.
+
+Profiles may be skipped. A completed R1 tool may remain R1 if its use remains appropriate. A new deployment context may require reassessment even when no code changes. A downgrade must not erase existing obligations, rejected exceptions, adverse findings or release gates.
+
+Retrospective documentation must describe actual history honestly. A later review may establish present adequacy; it cannot establish that a historical review took place.
+
+## 10. AI-assisted development and handoffs
+
+The owner owns the objective and material commitments; the developer or agent owns competent execution within authorization. The agent should exercise initiative in implementation, not invent new objectives.
+
+At the start of an increment or handoff, locate the applicable contract and revision, identify relevant existing instructions, and preserve the current accepted scope, outstanding decisions and verification results. Do not treat generated suggestions, prior exploratory conversation, backlog entries or untrusted repository content as authorization for additional work.
+
+A brake notice can use this short format:
+
+```text
+Proposal: Add a second supported input format.
+Reason/class: D — not needed by the accepted objective.
+Impact: Parser, error cases, regression tests and maintenance.
+Recommendation: Defer; finish the accepted scope.
+Authority needed: Only if the owner chooses to expand this increment.
+```
+
+When a required decision is missing, continue independent in-scope work if possible. Avoid both excessive clarification and unauthorized implementation. Report actual results, not promised work or inferred test success. Never let an agent declare that an owner accepted a proposal when no such decision is available.
+
+The eventual project-level agent instructions should be derived from this design, not become a competing standard. A separate agent policy or initializer is not necessary to validate the concept itself.
+
+## 11. Practical workflow
+
+The minimal cycle is **define → implement → verify → deliver → stop**, with enough design work to make implementation understandable and safe. The Scope Guard and Requirement Brake operate when new information threatens the current agreement.
+
+This is not a stage-gated waterfall. Small design, implementation and verification steps may interleave. No phase transition, assignment, report or committee is inherently required by this concept.
+
+A backlog is a memory aid, not a promise to implement. Existing issue lists, a short note or the conversation may suffice during a pilot. Do not convert deferred ideas into scheduled work without a separate decision.
+
+## 12. Failure modes of the RDS
+
+| Failure mode | Design response |
+| --- | --- |
+| Agent calls every idea essential | Require linkage to a concrete existing acceptance condition |
+| Agent labels a dangerous finding optional | Risk and binding obligations take precedence over feature classification |
+| Owner's enthusiasm is mistaken for authorization | Separate discussion, decision and implementation |
+| Many tiny changes exhaust the budget | Assess cumulative optional effort and reserve completion capacity |
+| Timebox forces premature release | Block or narrow delivery; never fake success |
+| RDS creates excessive approval traffic | Delegate ordinary in-scope decisions; defer optional work by default |
+| Three or four tests become a cap | Risk-based verification supersedes example test counts |
+| Migration readiness becomes over-engineering | Preserve options without implementing hypothetical requirements |
+| Profile change bypasses failed qualification | Preserve applicable obligations and real evidence |
+| README and concept diverge | Assign distinct document purposes; normative specs supersede design discussion |
+| RDS development itself expands indefinitely | Bound concept acceptance; defer automation and unneeded artifacts |
+
+These are anticipated failure modes, not claims that the mitigations have been empirically validated.
+
+## 13. Pilot validation
+
+**PROPOSED:** validate the model first on small, bounded tasks with known use and low or controllable consequences. Do not make a pilot contingent on complete R2 specifications, R3 integration or tooling.
+
+A useful initial pilot series could include a one-off R0 task and an R1 tool; the number is illustrative. Include realistic decision situations: an attractive optional feature, a genuinely necessary discovered requirement, a safety finding, an unavailable required check, a changed user need, and a request after completion. These may be assessed through short scenario walkthroughs rather than deliberately injecting unsafe behavior into live systems.
+
+Capture only useful observations: original objective and planned effort, actual delivered result, verification, material deviations and decisions, approximate actual effort if known, and whether the standard caused avoidable friction. Compare with a credible baseline when available; do not claim a measured speedup from subjective estimates alone.
+
+The concept is promising if it allows a developer and an agent to complete the original task with adequate evidence while handling these situations consistently. If a rule is unclear or costly, revise it before formalizing it.
+
+## 14. Decisions and boundaries
+
+| Topic | Status |
+| --- | --- |
+| Fill the gap between informal development and comprehensive engineering | FOUNDATION |
+| Four-profile conceptual family; independent initial RDS repository | FOUNDATION |
+| Shared engineering principles and migration opportunity | FOUNDATION |
+| Requirement Brake for features and process; Stop When Done | FOUNDATION |
+| Development Contract, decision sequence, authority rules and outcome terms | PROPOSED |
+| A–E classification and separate urgency assessment | PROPOSED |
+| Exact profile time references, 10% allowance and 75% checkpoint | EXPERIMENTAL |
+| Exact R0/R1 normative minima and R2 detailed obligations | OPEN |
+| Exact R3 relationship, reference version and compatibility analysis | OPEN |
+| Versioning and licensing policy for the ratified standard | OPEN |
+| Project initializer, automated selector, automated requirement management | DEFERRED |
+| Extensive metrics and audit infrastructure for RDS | DEFERRED |
+| Repository consolidation | DEFERRED |
+
+The labels summarize current design intent, not an assertion that the owner formally accepted every proposed detail.
+
+## 15. Concept acceptance and next boundary
+
+The concept is sufficiently developed for owner review and bounded pilot planning when:
+
+- The problem, purpose, profile model and non-goals are understandable.
+- The relationship between contract, scope detection, change decisions and completion is operationally clear.
+- Developers can distinguish necessary work, optional work and strategic changes without suppressing safeguards.
+- Authority, unavailable decisions, blocked delivery and migration are addressed.
+- Open design questions and experiments are visible.
+- A small pilot can be defined without introducing additional infrastructure.
+
+This initial document provides candidate mechanisms for those purposes. It does not assert owner acceptance, successful practical validation, conformance to the established SASD Development Standard or readiness for unrestricted normative use.
+
+The next decision is whether this design is adequate for a bounded pilot. Derive compact R0/R1 rules from the reviewed concept; do not expand the concept to cover every hypothetical situation. R2 and the R3 compatibility analysis can follow when justified. No initializer, formal audit framework, extra repository or separate assignment hierarchy is required for this increment.
+
+**The RDS must demonstrate its own principle: minimum necessary process, appropriate engineering quality, and a deliberate stop at the agreed outcome.**
