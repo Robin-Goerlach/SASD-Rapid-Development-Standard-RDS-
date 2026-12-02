@@ -23,7 +23,7 @@ These instructions govern work on this repository, not software projects that ad
 | QUICKSTART.md | Practical entry path; informative, no additional requirements |
 | BACKLOG.md | Open or deferred work, not authorization |
 
-Candidate specifications are not ratified merely because they are committed to main. An adopted pilot uses an identifiable revision and explicitly accepted rules. Only the owner may approve ratification, material policy decisions and release. R3 remains governed by the applicable SASD Development Standard; do not modify that repository under an RDS task.
+Candidate specifications are not ratified merely because they are committed to main. A named RDS pilot explicitly adopts the complete CORE and selected profile at the same identifiable revision; selective adoption is RDS-inspired development. Only the owner may approve ratification, material policy decisions and release. R3 remains governed by the applicable SASD Development Standard; do not modify that repository under an RDS task.
 
 ## Editing and verification
 
