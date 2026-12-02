@@ -6,7 +6,7 @@ Deliver the smallest useful solution with sound engineering, proportionate assur
 
 > Status: Initial concept / working draft, December 2026. This document introduces the proposed development model; it is not a ratified normative standard or a certification scheme.
 
-**Start here:** [QUICKSTART.md](QUICKSTART.md) provides the short application path. For an explicitly adopted pilot, read [CORE.md](CORE.md) and either [R0 — Emergency](profiles/R0.md) or [R1 — Rapid](profiles/R1.md) at the same identified revision. These are candidate specifications, not ratified rules. R2 is deferred.
+**Start here:** [QUICKSTART.md](QUICKSTART.md) provides the short application path. For an explicitly adopted pilot, read [CORE.md](CORE.md) and either [R0 — Emergency](profiles/R0.md) or [R1 — Rapid](profiles/R1.md) at the same identified revision. These are candidate specifications, not ratified rules. A named RDS pilot adopts the complete applicable CORE/profile pair at that revision; selective adoption is RDS-inspired development. R2 is deferred.
 
 **Document guide:** [MANIFESTO.md](MANIFESTO.md) defines our enduring values. [CONCEPT.md](CONCEPT.md) explains the mechanisms, rationale and open decisions. [AGENTS.md](AGENTS.md) governs maintenance of this repository; [BACKLOG.md](BACKLOG.md) records remaining work, not authorization. This README is informative. Future ratified specifications will define conformance; existing applicable obligations remain in force.
 
@@ -183,7 +183,7 @@ The contract identifies:
 - The selected profile, intended users and target environment.
 - Required behavior and meaningful acceptance conditions.
 - Explicit exclusions and essential safety constraints.
-- The planned effort and any agreed change allowance.
+- The effort estimate, authorized limit or review boundary, and any agreed optional change allowance.
 - Required verification, documentation and completion criteria.
 - Who can approve changes to scope, budget or profile.
 - Authorized actions and environments, where relevant: development is not permission to install, deploy, publish or execute against live systems.
@@ -194,7 +194,7 @@ Example (illustrative, not a mandatory template):
 Objective: Convert one defined CSV format into JSON.
 Profile: R1 — Rapid
 Environment: Python 3 on Debian Linux
-Budget: 3 hours
+Effort: 3 hours estimated; 4 hours authorized
 In scope: UTF-8 input, header mapping, valid JSON output, useful errors
 Out of scope: GUI, Excel, networking, other platforms
 Safety: Do not silently overwrite an existing output file
@@ -336,7 +336,7 @@ For a typical R1 utility, a compact test set might cover:
 | Error path | Verify invalid inputs or predictable failure handling |
 | Safety case | Verify that forbidden side effects do not occur |
 
-Verify the delivered state, not an earlier revision. Derive expected results from the agreed behavior, not the current implementation; correct demonstrably wrong tests with a reason, never weaken them merely to get a pass. Review relevant test and configuration changes and preserve existing behavior. Required checks that are unavailable, skipped or unexecuted are not passes.
+Verify the delivered source or artifact and relevant environment, not an earlier revision or stale build. Derive expected results from the agreed behavior, not the current implementation; correct demonstrably wrong tests with a reason, never weaken them merely to get a pass. Review relevant test and configuration changes and preserve existing behavior. Required checks that are unavailable, skipped or unexecuted are not passes.
 
 Choose tests based on actual behavior and risk. Three or four tests cannot establish the correctness of an arbitrarily complex program. Additional independent checks, integration tests, static analysis, sanitizers or recovery exercises may be necessary.
 
@@ -436,7 +436,7 @@ A checkpoint around three quarters of planned effort may help identify threatene
 
 This repository is the initial home of the SASD Rapid Development Standard. It is deliberately separate from the existing SASD Development Standard during conceptual development and practical validation.
 
-The initial work is to establish a shared CORE with stable requirement IDs and separate R0 and R1 profile specifications, outline R2, describe the R3 relationship, and validate the Scope Guard, Requirement Brake, completion criteria and migration approach. English is the intended normative language of RDS; adoption and ratification are separate from draft publication. A project adopts an identifiable revision, not an automatically changing branch. A concise Quick Start will guide application without requiring developers to read the full design rationale. R2 is deferred until the initial profiles provide useful practical evidence.
+The initial work is to establish a shared CORE with stable requirement IDs and separate R0 and R1 profile specifications, outline R2, describe the R3 relationship, and validate the Scope Guard, Requirement Brake, completion criteria and migration approach. English is the intended normative language of RDS; adoption and ratification are separate from draft publication. A project adopts an identifiable revision, not an automatically changing branch. The concise Quick Start guides application without requiring developers to read the full design rationale. R2 is deferred until the initial profiles provide useful practical evidence.
 
 The following remain outside the initial implementation scope: a project initializer, automated profile selector, requirements management software, extensive audit infrastructure, mandatory metric collection, a full template library and repository consolidation.
 
