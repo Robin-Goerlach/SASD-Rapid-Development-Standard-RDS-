@@ -20,12 +20,12 @@ Author consolidation mapped all 36 requirement IDs to illustrative evidence in C
 
 ## Open decisions before stable release
 
-- Decide the exact ratified release scope, normative revision, language policy and license. No license is assumed merely because this repository is public.
+- Review [GOVERNANCE.md](GOVERNANCE.md); decide the exact ratified release scope, normative revision, language and versioning policy. Confirm the existing MIT LICENSE, copyright wording and intended coverage; the observed file has not been changed.
 - Refine candidate eligibility, evidence and exception rules from pilot findings.
 - Decide whether R2 adds demonstrable value beyond repeated R1 increments and the applicable SDS entry path; see CONCEPT 13.3. Decide first-release scope after review and practical evidence; do not claim R2 support before specification and validation.
 - [Migration bridge](MIGRATION.md) drafted against an identified SDS reference revision. Resolve shared applicability governance, select the actual target revision per migration, and validate evidence reuse in an authorized migration. R3 is not a single SDS quality level; complete equivalence remains out of scope.
 - Evaluate the optional change allowance and effort checkpoint; no mandatory percentages without justification.
-- Decide whether a changelog is needed as release work begins.
+- Decide whether release notes alone suffice or a separate changelog is needed as release work begins.
 
 ## Deferred
 
