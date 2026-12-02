@@ -9,14 +9,14 @@ This is a compact planning aid, not a schedule, normative specification or imple
 | Common baseline | Candidate consolidated; independent review and pilot validation pending | CORE contains clear shared safeguards and no unnecessary process obligations. |
 | R0 and R1 | Candidate consolidated; independent review and pilot validation pending | Separate compact candidate profiles agree with CORE and can be used without reading the full concept. |
 | Entry path | Aligned with clarified candidate; independent review pending | Quick Start explains selection, contract, brake, checks and completion without adding requirements. |
-| Independent review | Open | A reviewer who did not author the draft evaluates consistency, ambiguity and realistic failure cases. |
+| Independent review | Next; author scenario review recorded | A reviewer who did not author the draft evaluates consistency, ambiguity and realistic failure cases. |
 | Controlled pilots | Open | R0 and R1 tasks and a maintenance scenario produce actual evidence of usability, verification and effort. |
 
 ## Candidate review — clarified, not ratified
 
 The author review clarified stop/handoff/regression wording and the five open design questions in the candidate: complete revision-specific adoption, compact contract contents, source/artifact and baseline verification, risk-based eligibility and mandatory R1 automation, and the distinction between estimated effort and authorized limits/review boundaries. See CORE-001/002/007/013/016 and R0/R1 for the applicable candidate wording. No blanket exception mechanism was introduced.
 
-Author consolidation mapped all 36 requirement IDs to illustrative evidence in CONCEPT, removed repetitive wording and clarified that all applicable mandatory obligations must be met for DONE. No new required project artifact or requirement ID was added. Independent review and actual pilot evidence remain outstanding; confirm adequate evidence and proportionality before ratification.
+Author consolidation mapped all 36 requirement IDs to illustrative evidence in CONCEPT, removed repetitive wording and clarified that all applicable mandatory obligations must be met for DONE. No new required project artifact or requirement ID was added. Eight bounded author walkthroughs are recorded in CONCEPT section 13.1. CORE-010/011/017 were clarified for final scope comparison, optional allowance and unresolved versus corrected failures. Independent review and actual pilot evidence remain outstanding; confirm adequate evidence and proportionality before ratification.
 
 ## Open decisions before stable release
 
